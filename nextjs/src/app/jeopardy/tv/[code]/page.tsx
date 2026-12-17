@@ -28,7 +28,8 @@ export default function TvPage({ params }: { params: Promise<{ code: string }> }
         <>
           <ClueCard state={s} />
           <div className="text-center text-3xl lg:text-5xl font-black h-14">
-            {s.phase === "open" && <span className="text-red-500 animate-pulse">BUZZ IN!</span>}
+            {s.phase === "open" &&
+              (snap.buzzed ? <span className="text-[#FFCC00]">BUZZED!</span> : <span className="text-red-500 animate-pulse">BUZZ IN!</span>)}
             {s.phase === "judging" && s.winner && (
               <span className="text-[#FFCC00]">
                 {s.winner.name} · {winnerTeam?.name}

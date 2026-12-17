@@ -45,6 +45,15 @@ describe("jeopardy scoring", () => {
     assert.deepEqual(s.used, ["5-4"]);
   });
 
+  it("public state pulls the question as soon as anyone buzzes, and shows it again with the answer", () => {
+    const open = openOn(0, 0);
+    assert.ok(publicState(open).board[0].clues[0].question);
+    assert.equal(publicState(open, true).board[0].clues[0].question, "");
+    const judging = resolveBuzzes(open, [{ playerId: "a", reactionMs: 1, receivedAt: 0 }], players, 10_000)!;
+    assert.equal(publicState(judging).board[0].clues[0].question, "");
+    assert.ok(publicState(act(judging, { type: "judge", correct: true })).board[0].clues[0].question);
+  });
+
   it("public state hides answers and special-clue locations", () => {
     const pub = publicState(act(newGameState(), { type: "start" }));
     assert.ok(pub.board.every((c) => c.clues.every((q) => !q.answer && !q.question && !q.multiplier)));

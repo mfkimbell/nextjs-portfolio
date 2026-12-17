@@ -59,9 +59,10 @@ export const DEFAULT_BOARD: Category[] = (() => {
   board[3].clues[3] = {
     value: 400,
     multiplier: 3,
-    question: "How many calories are in five chocolate chip cookies and one 16-ounce glass of whole milk?",
-    // TODO(mitch): confirm. ~78 cal per Toll House-size cookie ×5 = 390, plus 16 oz whole milk ≈ 298.
-    answer: "About 690",
+    question:
+      "How many calories are in five homemade chocolate chip cookies, each 2¼ inches in diameter, and one 16-ounce glass of whole milk?",
+    // USDA: 2¼" cookie made with butter = 78 cal (×5 = 390); whole milk 149 cal/cup (16 oz = 298).
+    answer: "688 (5 × 78 + 298)",
   };
   board[5].clues[4] = {
     value: 500,
@@ -172,16 +173,20 @@ export function resolveBuzzes(
   return { ...s, phase: "judging", winner: { playerId: p.id, teamId: p.teamId, name: p.name, reactionMs: best.reactionMs } };
 }
 
-/** What non-host screens see: answers stripped until revealed. */
-export function publicState(s: GameState): GameState {
+/**
+ * What non-host screens see: answers stripped until revealed, and the question pulled the
+ * moment anyone buzzes (`buzzed`), so it's gone while that player answers.
+ */
+export function publicState(s: GameState, buzzed = false): GameState {
   const reveal = s.phase === "answer";
+  const hideQ = buzzed || s.phase === "judging";
   return {
     ...s,
     board: s.board.map((c, ci) => ({
       name: c.name,
       clues: c.clues.map((clue, qi) => {
         const isCurrent = s.current?.cat === ci && s.current?.clue === qi;
-        const showQ = isCurrent && s.phase !== "board";
+        const showQ = isCurrent && s.phase !== "board" && !hideQ;
         return {
           value: clue.value,
           multiplier: isCurrent ? clue.multiplier : undefined, // don't leak where the specials are

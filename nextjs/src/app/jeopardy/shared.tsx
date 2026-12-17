@@ -5,6 +5,8 @@ import { clueKey, multiplierName, POLL_MS, type GameState } from "@/lib/jeopardy
 export type Snapshot = {
   code: string;
   version: number;
+  /** Someone has buzzed this round but the window hasn't settled yet. */
+  buzzed: boolean;
   state: GameState;
   players: { id: string; name: string; teamId: string }[];
 };
@@ -31,7 +33,7 @@ export function useGame(code: string, key?: string | null, onSnapshot?: (s: Snap
         else {
           setError(null);
           onSnapshotRef.current?.(body);
-          setSnap((prev) => (prev && prev.version === body.version && prev.players.length === body.players.length ? prev : body));
+          setSnap((prev) => (prev && prev.version === body.version && prev.buzzed === body.buzzed && prev.players.length === body.players.length ? prev : body));
         }
       } catch {
         if (!stop) setError("connection lost, retrying…");

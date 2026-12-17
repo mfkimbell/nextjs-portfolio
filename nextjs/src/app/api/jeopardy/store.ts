@@ -42,12 +42,14 @@ export async function loadAndResolve(code: string) {
   const game = await loadGame(code);
   if (!game) return null;
   const players = await listPlayers(game.code);
-  if (game.state.phase !== "open") return { game, players };
+  if (game.state.phase !== "open") return { game, players, buzzed: false };
   const rows = await prisma.jeopardyBuzz.findMany({ where: { code: game.code, round: game.state.round } });
   const buzzes = rows.map((r) => ({ playerId: r.playerId, reactionMs: r.reactionMs, receivedAt: r.createdAt.getTime() }));
+  // Locked-out teams can't buzz (the phone blocks it), so any row here is a real buzz.
+  const buzzed = rows.length > 0;
   const next = resolveBuzzes(game.state, buzzes, players, Date.now());
-  if (!next) return { game, players };
+  if (!next) return { game, players, buzzed };
   // If another poller resolved it first, our write is a no-op; reread either way.
   await saveGame(game.code, game.version, next);
-  return { game: (await loadGame(game.code))!, players };
+  return { game: (await loadGame(game.code))!, players, buzzed: true };
 }
