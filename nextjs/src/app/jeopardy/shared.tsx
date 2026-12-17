@@ -110,6 +110,14 @@ export function Board({ state, onPick }: { state: GameState; onPick?: (cat: numb
   );
 }
 
+/** Full-screen clue text size: long clues get smaller so the card never overflows the screen. */
+const clueSize = (chars: number) =>
+  chars > 160
+    ? "text-[clamp(1.2rem,min(2.6vw,4.6vh),3rem)]"
+    : chars > 100
+      ? "text-[clamp(1.4rem,min(3.2vw,5.6vh),3.6rem)]"
+      : "text-[clamp(1.6rem,min(4vw,7vh),4.25rem)]";
+
 /** The full-screen clue. `answer` shows the answer underneath (host always; everyone once revealed). */
 export function ClueCard({ state, answer, compact }: { state: GameState; answer?: boolean; compact?: boolean }) {
   const clue = state.current ? state.board[state.current.cat]?.clues[state.current.clue] : null;
@@ -132,7 +140,7 @@ export function ClueCard({ state, answer, compact }: { state: GameState; answer?
       )}
       {clue.question && (
         <div
-          className={`${SERIF} uppercase leading-[1.25] max-w-[60ch] ${compact ? "text-[clamp(1.1rem,2.2vw,2rem)]" : "text-[clamp(1.6rem,4vw,4.25rem)]"}`}
+          className={`${SERIF} uppercase leading-[1.25] max-w-[60ch] ${compact ? "text-[clamp(1.1rem,2.2vw,2rem)]" : clueSize(clue.question.length)}`}
           style={hardShadow(compact ? 2 : 4)}
         >
           {clue.question}
