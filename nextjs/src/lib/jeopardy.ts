@@ -1,0 +1,194 @@
+// Jeopardy party game: pure game logic shared by the API routes and the pages.
+// No sockets: every screen polls GET /api/jeopardy/[code]. State changes only via
+// `applyHostAction` (host) and `resolveBuzzes` (whoever polls after the buzz window).
+
+export type Clue = {
+  value: number;
+  question: string;
+  answer: string;
+  /** 2 = Double Jeopardy, 3 = Triple, 4 = Quadruple. Applies to both a right and a wrong answer. */
+  multiplier?: number;
+};
+export type Category = { name: string; clues: Clue[] };
+export type Team = { id: string; name: string; score: number };
+export type Buzz = { playerId: string; reactionMs: number; receivedAt: number };
+
+export type Phase =
+  | "setup" // host is naming teams; phones can already join
+  | "board" // choosing a clue
+  | "reading" // clue on screen, buzzers locked
+  | "open" // buzzers live
+  | "judging" // someone buzzed first, host marks right/wrong
+  | "answer"; // answer revealed, back to board next
+
+export type GameState = {
+  phase: Phase;
+  teams: Team[];
+  board: Category[];
+  used: string[]; // "cat-clue" keys
+  current: { cat: number; clue: number } | null;
+  /** Increments every time buzzers open; phones tag buzzes with it so stale taps are ignored. */
+  round: number;
+  /** Teams that already answered this clue wrong. */
+  lockedTeams: string[];
+  winner: { playerId: string; teamId: string; name: string; reactionMs: number } | null;
+};
+
+/** Collect buzzes for this long after the first one arrives, then pick the fastest reaction. */
+export const BUZZ_WINDOW_MS = 800;
+export const POLL_MS = 400;
+
+const MULTIPLIER_NAMES: Record<number, string> = { 2: "DOUBLE", 3: "TRIPLE", 4: "QUADRUPLE" };
+export const multiplierName = (m?: number) => (m && MULTIPLIER_NAMES[m] ? `${MULTIPLIER_NAMES[m]} JEOPARDY!` : null);
+
+const VALUES = [100, 200, 300, 400, 500];
+const placeholder = (name: string): Category => ({
+  name,
+  clues: VALUES.map((value) => ({ value, question: `${name} for ${value} (placeholder)`, answer: "TBD" })),
+});
+
+// Categories are placeholders until chosen. The three special clues are fixed.
+export const DEFAULT_BOARD: Category[] = (() => {
+  const board = ["Category 1", "Category 2", "Category 3", "Category 4", "Category 5", "Category 6"].map(placeholder);
+  board[1].clues[2] = {
+    value: 300,
+    multiplier: 2,
+    question: "According to the NORAD Santa Tracker, how tall is Santa?",
+    answer: "57 (inches)",
+  };
+  board[3].clues[3] = {
+    value: 400,
+    multiplier: 3,
+    question: "How many calories are in five chocolate chip cookies and one 16-ounce glass of whole milk?",
+    // TODO(mitch): confirm. ~78 cal per Toll House-size cookie ×5 = 390, plus 16 oz whole milk ≈ 298.
+    answer: "About 690",
+  };
+  board[5].clues[4] = {
+    value: 500,
+    multiplier: 4,
+    question: "How much money was spent producing the live-action How the Grinch Stole Christmas (2000)?",
+    answer: "$123 million",
+  };
+  return board;
+})();
+
+export const DEFAULT_TEAMS: Team[] = [
+  { id: "t1", name: "Team 1", score: 0 },
+  { id: "t2", name: "Team 2", score: 0 },
+];
+
+export const newGameState = (): GameState => ({
+  phase: "setup",
+  teams: DEFAULT_TEAMS.map((t) => ({ ...t })),
+  board: DEFAULT_BOARD,
+  used: [],
+  current: null,
+  round: 0,
+  lockedTeams: [],
+  winner: null,
+});
+
+export const clueKey = (cat: number, clue: number) => `${cat}-${clue}`;
+export const currentClue = (s: GameState) => (s.current ? s.board[s.current.cat]?.clues[s.current.clue] ?? null : null);
+const points = (c: Clue) => c.value * (c.multiplier ?? 1);
+
+export type HostAction =
+  | { type: "setTeams"; names: string[] }
+  | { type: "start" }
+  | { type: "pick"; cat: number; clue: number }
+  | { type: "openBuzzers" }
+  | { type: "judge"; correct: boolean }
+  | { type: "reveal" }
+  | { type: "backToBoard" }
+  | { type: "adjustScore"; teamId: string; delta: number };
+
+/** Returns the next state, or an error string. Never mutates `s`. */
+export function applyHostAction(s: GameState, a: HostAction): GameState | string {
+  switch (a.type) {
+    case "setTeams": {
+      const names = a.names.map((n) => n.trim()).filter(Boolean);
+      if (names.length < 1) return "need at least one team";
+      // Keep ids stable by position so joined players stay on their team.
+      return { ...s, teams: names.map((name, i) => ({ id: `t${i + 1}`, name, score: s.teams[i]?.score ?? 0 })) };
+    }
+    case "start":
+      return { ...s, phase: "board" };
+    case "pick": {
+      if (s.phase !== "board") return "can only pick from the board";
+      if (!s.board[a.cat]?.clues[a.clue]) return "no such clue";
+      if (s.used.includes(clueKey(a.cat, a.clue))) return "clue already used";
+      return { ...s, phase: "reading", current: { cat: a.cat, clue: a.clue }, lockedTeams: [], winner: null };
+    }
+    case "openBuzzers":
+      if (s.phase !== "reading") return "buzzers open only while a clue is up";
+      return { ...s, phase: "open", round: s.round + 1, winner: null };
+    case "judge": {
+      const clue = currentClue(s);
+      if (s.phase !== "judging" || !s.winner || !clue) return "nobody to judge";
+      const delta = a.correct ? points(clue) : -points(clue);
+      const teams = s.teams.map((t) => (t.id === s.winner!.teamId ? { ...t, score: t.score + delta } : t));
+      if (a.correct) return finishClue({ ...s, teams });
+      // Wrong: lock that team out and go back to the read state; host reopens buzzers.
+      return { ...s, teams, phase: "reading", lockedTeams: [...s.lockedTeams, s.winner.teamId], winner: null };
+    }
+    case "reveal":
+      if (!s.current) return "no clue up";
+      return finishClue(s);
+    case "backToBoard":
+      return { ...s, phase: "board", current: null, winner: null, lockedTeams: [] };
+    case "adjustScore":
+      return { ...s, teams: s.teams.map((t) => (t.id === a.teamId ? { ...t, score: t.score + a.delta } : t)) };
+  }
+}
+
+function finishClue(s: GameState): GameState {
+  const key = clueKey(s.current!.cat, s.current!.clue);
+  return { ...s, phase: "answer", used: s.used.includes(key) ? s.used : [...s.used, key] };
+}
+
+/**
+ * Fairness without sockets: each phone measures its own reaction time from the moment *it*
+ * saw the buzzers open (so polling lag isn't held against anyone) and sends that with the tap.
+ * Once the window after the first buzz has passed, the smallest reaction time wins.
+ * Returns null while still waiting.
+ */
+export function resolveBuzzes(
+  s: GameState,
+  buzzes: Buzz[],
+  players: { id: string; name: string; teamId: string }[],
+  now: number,
+): GameState | null {
+  if (s.phase !== "open") return null;
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const eligible = buzzes.filter((b) => {
+    const p = byId.get(b.playerId);
+    return p && !s.lockedTeams.includes(p.teamId);
+  });
+  if (!eligible.length) return null;
+  const first = Math.min(...eligible.map((b) => b.receivedAt));
+  if (now - first < BUZZ_WINDOW_MS) return null;
+  const best = eligible.reduce((a, b) => (b.reactionMs < a.reactionMs ? b : a));
+  const p = byId.get(best.playerId)!;
+  return { ...s, phase: "judging", winner: { playerId: p.id, teamId: p.teamId, name: p.name, reactionMs: best.reactionMs } };
+}
+
+/** What non-host screens see: answers stripped until revealed. */
+export function publicState(s: GameState): GameState {
+  const reveal = s.phase === "answer";
+  return {
+    ...s,
+    board: s.board.map((c, ci) => ({
+      name: c.name,
+      clues: c.clues.map((clue, qi) => {
+        const isCurrent = s.current?.cat === ci && s.current?.clue === qi;
+        const showQ = isCurrent && s.phase !== "board";
+        return {
+          value: clue.value,
+          multiplier: isCurrent ? clue.multiplier : undefined, // don't leak where the specials are
+          question: showQ ? clue.question : "",
+          answer: isCurrent && reveal ? clue.answer : "",
+        };
+      }),
+    })),
+  };
+}

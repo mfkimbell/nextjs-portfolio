@@ -115,3 +115,38 @@ model TaipeiPhotoDayAssignment {
   photoPath  String @id
   toDayNum   Int
 }
+
+/// ───────── Jeopardy party game (/jeopardy) ─────────
+/// Game state lives in one JSON blob written only through optimistic `version` checks.
+/// Players and buzzes are separate insert-only rows so concurrent phones never clobber state.
+
+model JeopardyGame {
+  code      String   @id
+  hostKey   String
+  version   Int      @default(0)
+  state     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model JeopardyPlayer {
+  id        String   @id @default(cuid())
+  code      String
+  name      String
+  teamId    String
+  createdAt DateTime @default(now())
+
+  @@index([code])
+}
+
+model JeopardyBuzz {
+  id         String   @id @default(cuid())
+  code       String
+  round      Int
+  playerId   String
+  reactionMs Int
+  createdAt  DateTime @default(now())
+
+  @@unique([code, round, playerId])
+  @@index([code, round])
+}
