@@ -45,6 +45,14 @@ describe("jeopardy scoring", () => {
     assert.deepEqual(s.used, ["5-4"]);
   });
 
+  it("host can award a clue to anyone without a buzz, and it records the score event", () => {
+    let s = act(act(newGameState(), { type: "start" }), { type: "pick", cat: 1, clue: 2 }); // double, $300
+    s = act(s, { type: "award", teamId: "t2", playerId: "b" });
+    assert.equal(s.phase, "answer");
+    assert.deepEqual(s.lastScore, { seq: 1, teamId: "t2", playerId: "b", from: 0, to: 600 });
+    assert.equal(typeof applyHostAction(s, { type: "award", teamId: "t2", playerId: "b" }), "string"); // no double award
+  });
+
   it("public state pulls the question as soon as anyone buzzes, and shows it again with the answer", () => {
     const open = openOn(0, 0);
     assert.ok(publicState(open).board[0].clues[0].question);

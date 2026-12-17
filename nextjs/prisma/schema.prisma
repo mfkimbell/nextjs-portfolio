@@ -134,6 +134,8 @@ model JeopardyPlayer {
   code      String
   name      String
   teamId    String
+  /// PNG data URL of the drawn name. Served from its own cached route, never in the poll payload.
+  signature String?
   createdAt DateTime @default(now())
 
   @@index([code])

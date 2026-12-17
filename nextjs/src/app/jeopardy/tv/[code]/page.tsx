@@ -1,11 +1,13 @@
 "use client";
 import { use } from "react";
-import { Board, ClueCard, Scores, useGame } from "../../shared";
+import { Podiums, ScoreFlash, useScoreFlash } from "../../podium";
+import { Board, ClueCard, useGame } from "../../shared";
 
 /** Read-only display for the shared screen. Never receives answers until they're revealed. */
 export default function TvPage({ params }: { params: Promise<{ code: string }> }) {
   const code = use(params).code.toUpperCase();
   const { snap, error } = useGame(code);
+  const flash = useScoreFlash(snap);
   if (!snap) return <main className="min-h-dvh bg-black text-white p-8 text-2xl">{error ?? "Loading…"}</main>;
   const s = snap.state;
   const winnerTeam = s.teams.find((t) => t.id === s.winner?.teamId);
@@ -38,7 +40,8 @@ export default function TvPage({ params }: { params: Promise<{ code: string }> }
           </div>
         </>
       )}
-      <Scores state={s} players={snap.players} />
+      <Podiums code={code} state={s} players={snap.players} />
+      <ScoreFlash code={code} event={flash} snap={snap} />
     </main>
   );
 }

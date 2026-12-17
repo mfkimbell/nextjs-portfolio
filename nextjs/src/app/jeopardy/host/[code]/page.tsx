@@ -1,7 +1,8 @@
 "use client";
 import { use, useEffect, useState } from "react";
 import type { HostAction } from "@/lib/jeopardy";
-import { Board, ClueCard, hostKeyFor, Scores, useGame, type Snapshot } from "../../shared";
+import { Podiums, sigUrl } from "../../podium";
+import { Board, ClueCard, hostKeyFor, useGame, type Snapshot } from "../../shared";
 
 export default function HostPage({ params }: { params: Promise<{ code: string }> }) {
   const code = use(params).code.toUpperCase();
@@ -77,12 +78,44 @@ function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
               </button>
             )}
           </div>
+          {s.phase !== "answer" && <WhoGotIt code={code} snap={snap} send={send} />}
         </>
       )}
 
       {actionErr && <div className="text-red-400 text-center">{actionErr}</div>}
-      <Scores state={s} players={snap.players} onAdjust={(teamId, delta) => send({ type: "adjustScore", teamId, delta })} />
+      <Podiums code={code} state={s} players={snap.players} onAdjust={(teamId, delta) => send({ type: "adjustScore", teamId, delta })} />
     </main>
+  );
+}
+
+/** Award the current clue to anyone, independent of the buzzers. Fires the podium flash. */
+function WhoGotIt({ code, snap, send }: { code: string; snap: Snapshot; send: (a: HostAction) => Promise<void> }) {
+  return (
+    <section className="flex flex-col items-center gap-2">
+      <div className="font-bold text-white/80">Who got it right?</div>
+      <div className="flex flex-wrap gap-3 justify-center">
+        {snap.state.teams.map((t) => (
+          <div key={t.id} className="flex flex-col gap-1 bg-white/5 p-2 rounded min-w-40">
+            <button className="bg-green-700 hover:bg-green-600 font-bold py-1 px-3 rounded" onClick={() => send({ type: "award", teamId: t.id, playerId: null })}>
+              {t.name}
+            </button>
+            {snap.players
+              .filter((p) => p.teamId === t.id)
+              .map((p) => (
+                <button
+                  key={p.id}
+                  className="flex items-center gap-2 bg-[#0a1a9e] hover:bg-[#2a30ff] rounded px-2 py-1 text-sm"
+                  onClick={() => send({ type: "award", teamId: t.id, playerId: p.id })}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny dynamic PNG */}
+                  <img src={sigUrl(code, p.id)} alt="" className="h-6 w-16 object-contain" />
+                  {p.name}
+                </button>
+              ))}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

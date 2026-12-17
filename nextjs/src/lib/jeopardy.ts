@@ -32,7 +32,11 @@ export type GameState = {
   /** Teams that already answered this clue wrong. */
   lockedTeams: string[];
   winner: { playerId: string; teamId: string; name: string; reactionMs: number } | null;
+  /** Latest correct answer. Screens play the podium flash when `seq` changes. */
+  lastScore?: ScoreEvent;
 };
+
+export type ScoreEvent = { seq: number; teamId: string; playerId: string | null; from: number; to: number };
 
 /** Collect buzzes for this long after the first one arrives, then pick the fastest reaction. */
 export const BUZZ_WINDOW_MS = 800;
@@ -99,6 +103,8 @@ export type HostAction =
   | { type: "pick"; cat: number; clue: number }
   | { type: "openBuzzers" }
   | { type: "judge"; correct: boolean }
+  /** Host says who got the current clue right, buzzer or not. `playerId` null = the team as a whole. */
+  | { type: "award"; teamId: string; playerId: string | null }
   | { type: "reveal" }
   | { type: "backToBoard" }
   | { type: "adjustScore"; teamId: string; delta: number };
@@ -126,12 +132,15 @@ export function applyHostAction(s: GameState, a: HostAction): GameState | string
     case "judge": {
       const clue = currentClue(s);
       if (s.phase !== "judging" || !s.winner || !clue) return "nobody to judge";
-      const delta = a.correct ? points(clue) : -points(clue);
-      const teams = s.teams.map((t) => (t.id === s.winner!.teamId ? { ...t, score: t.score + delta } : t));
-      if (a.correct) return finishClue({ ...s, teams });
+      if (a.correct) return awardClue(s, s.winner.teamId, s.winner.playerId);
+      const teams = s.teams.map((t) => (t.id === s.winner!.teamId ? { ...t, score: t.score - points(clue) } : t));
       // Wrong: lock that team out and go back to the read state; host reopens buzzers.
       return { ...s, teams, phase: "reading", lockedTeams: [...s.lockedTeams, s.winner.teamId], winner: null };
     }
+    case "award":
+      if (!currentClue(s) || s.phase === "board" || s.phase === "answer") return "no clue up to award";
+      if (!s.teams.some((t) => t.id === a.teamId)) return "no such team";
+      return awardClue(s, a.teamId, a.playerId);
     case "reveal":
       if (!s.current) return "no clue up";
       return finishClue(s);
@@ -140,6 +149,16 @@ export function applyHostAction(s: GameState, a: HostAction): GameState | string
     case "adjustScore":
       return { ...s, teams: s.teams.map((t) => (t.id === a.teamId ? { ...t, score: t.score + a.delta } : t)) };
   }
+}
+
+function awardClue(s: GameState, teamId: string, playerId: string | null): GameState {
+  const from = s.teams.find((t) => t.id === teamId)!.score;
+  const to = from + points(currentClue(s)!);
+  return finishClue({
+    ...s,
+    teams: s.teams.map((t) => (t.id === teamId ? { ...t, score: to } : t)),
+    lastScore: { seq: (s.lastScore?.seq ?? 0) + 1, teamId, playerId, from, to },
+  });
 }
 
 function finishClue(s: GameState): GameState {

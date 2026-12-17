@@ -1,5 +1,6 @@
 "use client";
 import { use, useEffect, useRef, useState } from "react";
+import { Podium, ScoreFlash, SignaturePad, useScoreFlash } from "../../podium";
 import { playerIdFor, useGame, type Snapshot } from "../../shared";
 
 // Real Jeopardy penalizes ringing in early; tapping before the buzzers open locks you out briefly.
@@ -19,12 +20,18 @@ export default function PlayPage({ params }: { params: Promise<{ code: string }>
     }
   };
   const { snap, error } = useGame(code, null, onSnapshot);
+  const flash = useScoreFlash(snap);
 
   if (error === "no such game") return <Shell>No game with code {code}.</Shell>;
   if (!snap || playerId === undefined) return <Shell>Connecting…</Shell>;
   const me = snap.players.find((p) => p.id === playerId);
   if (!me) return <JoinForm code={code} snap={snap} onJoined={setPlayerId} />;
-  return <Buzzer code={code} snap={snap} me={me} openSeen={openSeen} error={error} />;
+  return (
+    <>
+      <Buzzer code={code} snap={snap} me={me} openSeen={openSeen} error={error} />
+      <ScoreFlash code={code} event={flash} snap={snap} />
+    </>
+  );
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -37,12 +44,13 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 function JoinForm({ code, snap, onJoined }: { code: string; snap: Snapshot; onJoined: (id: string) => void }) {
   const [name, setName] = useState("");
+  const [signature, setSignature] = useState<string | null>(null);
   const [err, setErr] = useState("");
   const join = async (teamId: string) => {
     const res = await fetch(`/api/jeopardy/${code}/join`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, teamId }),
+      body: JSON.stringify({ name, teamId, signature }),
     });
     const body = await res.json();
     if (!res.ok) return setErr(body.error);
@@ -58,10 +66,12 @@ function JoinForm({ code, snap, onJoined }: { code: string; snap: Snapshot; onJo
         placeholder="Your name"
         className="text-center text-2xl py-3 px-4 bg-white text-black rounded w-full max-w-xs"
       />
+      <div className="text-base font-normal -mb-4">Draw your name with your finger</div>
+      <SignaturePad onChange={setSignature} />
       <div className="text-base font-normal">Pick your team</div>
       <div className="flex flex-col gap-3 w-full max-w-xs">
         {snap.state.teams.map((t) => (
-          <button key={t.id} disabled={!name.trim()} onClick={() => join(t.id)} className="bg-[#FFCC00] text-black font-black py-3 rounded disabled:opacity-40">
+          <button key={t.id} disabled={!name.trim() || !signature} onClick={() => join(t.id)} className="bg-[#FFCC00] text-black font-black py-3 rounded disabled:opacity-40">
             {t.name}
           </button>
         ))}
@@ -127,12 +137,11 @@ function Buzzer({
 
   return (
     <main className="h-dvh bg-black text-white flex flex-col select-none touch-manipulation">
-      <div className="flex justify-between items-center px-4 py-3 bg-[#060CE9] font-bold">
-        <span>{me.name}</span>
-        <span className="text-[#FFCC00]">
-          {team?.name} · ${team?.score ?? 0}
-        </span>
-      </div>
+      {team && (
+        <div className="flex justify-center pt-4">
+          <Podium code={code} team={team} players={[me]} highlight={s.winner?.playerId === me.id} />
+        </div>
+      )}
       <button
         onPointerDown={tap}
         className={`flex-1 m-4 rounded-3xl text-5xl font-black transition-colors ${color}`}
