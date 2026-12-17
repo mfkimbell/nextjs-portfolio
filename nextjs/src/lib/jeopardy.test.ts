@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { applyHostAction, BUZZ_WINDOW_MS, DEFAULT_BOARD, newGameState, placeSpecials, publicState, resolveBuzzes, type Clue, type GameState } from "./jeopardy.ts";
+import { applyHostAction, BUZZ_WINDOW_MS, DEFAULT_BOARD, newGameState, placeSpecials, publicState, resolveBuzzes, SPECIALS, type Clue, type GameState } from "./jeopardy.ts";
 
 const act = (s: GameState, a: Parameters<typeof applyHostAction>[1]) => {
   const next = applyHostAction(s, a);
@@ -48,8 +48,13 @@ describe("random special squares", () => {
   it("places one each of 2x, 3x, 4x in different columns and never on the $100 row", () => {
     for (let i = 0; i < 200; i++) {
       const specials = placeSpecials(DEFAULT_BOARD).flatMap((c, ci) =>
-        c.clues.flatMap((q, qi) => (q.multiplier ? [{ ci, qi, m: q.multiplier }] : [])),
+        c.clues.flatMap((q, qi) => (q.multiplier ? [{ ci, qi, m: q.multiplier, q }] : [])),
       );
+      for (const x of specials) {
+        const s = SPECIALS.find((sp) => sp.multiplier === x.m)!;
+        assert.equal(x.q.question, s.question); // the special clue replaces the square's clue
+        assert.equal(x.q.value, DEFAULT_BOARD[x.ci].clues[x.qi].value); // at that square's value
+      }
       assert.deepEqual(specials.map((x) => x.m).sort(), [2, 3, 4]);
       assert.equal(new Set(specials.map((x) => x.ci)).size, 3);
       assert.ok(specials.every((x) => x.qi > 0));
