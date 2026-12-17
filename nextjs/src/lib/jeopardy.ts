@@ -50,18 +50,17 @@ const placeholder = (name: string): Category => ({
   clues: VALUES.map((value) => ({ value, question: `${name} for ${value} (placeholder)`, answer: "TBD" })),
 });
 
-// Categories are placeholders until chosen. The three special clues are fixed.
+// Categories are placeholders until chosen. Multipliers aren't fixed here: placeSpecials
+// drops 2x/3x/4x on random squares for each new game.
 export const DEFAULT_BOARD: Category[] = (() => {
   const board = ["Category 1", "Category 2", "Category 3", "Category 4", "Category 5", "Category 6"].map(placeholder);
   board[1].clues[2] = {
     value: 300,
-    multiplier: 2,
     question: "According to the NORAD Santa Tracker, how tall is Santa?",
     answer: "57 (inches)",
   };
   board[3].clues[3] = {
     value: 400,
-    multiplier: 3,
     question:
       "How many calories are in five homemade chocolate chip cookies, each 2¼ inches in diameter, and one 16-ounce glass of whole milk?",
     // USDA: 2¼" cookie made with butter = 78 cal (×5 = 390); whole milk 149 cal/cup (16 oz = 298).
@@ -69,7 +68,6 @@ export const DEFAULT_BOARD: Category[] = (() => {
   };
   board[5].clues[4] = {
     value: 500,
-    multiplier: 4,
     question: "How much money was spent producing the live-action How the Grinch Stole Christmas (2000)?",
     answer: "$123 million",
   };
@@ -81,10 +79,27 @@ export const DEFAULT_TEAMS: Team[] = [
   { id: "t2", name: "Team 2", score: 0 },
 ];
 
+/**
+ * Put the 2x, 3x and 4x on three random squares, like Daily Doubles on the show:
+ * never two in one column and never on the top ($100) row. Returns a new board.
+ */
+export function placeSpecials(board: Category[], rand: () => number = Math.random): Category[] {
+  const pick = <T,>(xs: T[]) => xs.splice(Math.floor(rand() * xs.length), 1)[0];
+  const cols = board.map((_, i) => i).filter((i) => board[i].clues.length > 1);
+  const out = board.map((c) => ({ ...c, clues: c.clues.map(({ value, question, answer }): Clue => ({ value, question, answer })) }));
+  for (const multiplier of [2, 3, 4]) {
+    if (!cols.length) break;
+    const col = pick(cols);
+    const row = 1 + Math.floor(rand() * (out[col].clues.length - 1));
+    out[col].clues[row] = { ...out[col].clues[row], multiplier };
+  }
+  return out;
+}
+
 export const newGameState = (): GameState => ({
   phase: "setup",
   teams: DEFAULT_TEAMS.map((t) => ({ ...t })),
-  board: DEFAULT_BOARD,
+  board: placeSpecials(DEFAULT_BOARD),
   used: [],
   current: null,
   round: 0,

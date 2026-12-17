@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { applyHostAction, BUZZ_WINDOW_MS, newGameState, publicState, resolveBuzzes, type GameState } from "./jeopardy.ts";
+import { applyHostAction, BUZZ_WINDOW_MS, DEFAULT_BOARD, newGameState, placeSpecials, publicState, resolveBuzzes, type Clue, type GameState } from "./jeopardy.ts";
 
 const act = (s: GameState, a: Parameters<typeof applyHostAction>[1]) => {
   const next = applyHostAction(s, a);
@@ -11,8 +11,14 @@ const players = [
   { id: "a", name: "Ann", teamId: "t1" },
   { id: "b", name: "Bob", teamId: "t2" },
 ];
-const openOn = (cat: number, clue: number) =>
-  act(act(newGameState(), { type: "start" }), { type: "pick", cat, clue });
+/** A started game with no random specials, plus an optional multiplier on one known square. */
+const fresh = (special?: { cat: number; clue: number; m: number }) => {
+  const board = DEFAULT_BOARD.map((c) => ({ ...c, clues: c.clues.map(({ value, question, answer }): Clue => ({ value, question, answer })) }));
+  if (special) board[special.cat].clues[special.clue].multiplier = special.m;
+  return act({ ...newGameState(), board }, { type: "start" });
+};
+const openOn = (cat: number, clue: number, m?: number) =>
+  act(fresh(m ? { cat, clue, m } : undefined), { type: "pick", cat, clue });
 
 describe("jeopardy buzz resolution", () => {
   it("waits for the window, then the fastest reaction wins even if it arrived later", () => {
@@ -38,9 +44,22 @@ describe("jeopardy buzz resolution", () => {
   });
 });
 
+describe("random special squares", () => {
+  it("places one each of 2x, 3x, 4x in different columns and never on the $100 row", () => {
+    for (let i = 0; i < 200; i++) {
+      const specials = placeSpecials(DEFAULT_BOARD).flatMap((c, ci) =>
+        c.clues.flatMap((q, qi) => (q.multiplier ? [{ ci, qi, m: q.multiplier }] : [])),
+      );
+      assert.deepEqual(specials.map((x) => x.m).sort(), [2, 3, 4]);
+      assert.equal(new Set(specials.map((x) => x.ci)).size, 3);
+      assert.ok(specials.every((x) => x.qi > 0));
+    }
+  });
+});
+
 describe("jeopardy scoring", () => {
   it("applies the multiplier on the special clues", () => {
-    let s = openOn(5, 4); // quadruple, $500
+    let s = openOn(5, 4, 4); // quadruple, $500
     s = resolveBuzzes(s, [{ playerId: "a", reactionMs: 1, receivedAt: 0 }], players, 10_000)!;
     s = act(s, { type: "judge", correct: true });
     assert.equal(s.teams[0].score, 2000);
@@ -49,7 +68,7 @@ describe("jeopardy scoring", () => {
   });
 
   it("host can award a clue to anyone without a buzz, and it records the score event", () => {
-    let s = act(act(newGameState(), { type: "start" }), { type: "pick", cat: 1, clue: 2 }); // double, $300
+    let s = openOn(1, 2, 2); // double, $300
     s = act(s, { type: "award", teamId: "t2", playerId: "b" });
     assert.equal(s.phase, "answer");
     assert.deepEqual(s.lastScore, { seq: 1, teamId: "t2", playerId: "b", from: 0, to: 600 });
