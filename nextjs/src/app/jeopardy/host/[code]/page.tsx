@@ -127,7 +127,12 @@ function WhoGotIt({ code, snap, send }: { code: string; snap: Snapshot; send: Se
                   onClick={() => send({ type: "award", teamId: t.id, playerId: p.id })}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- tiny dynamic PNG */}
-                  <img src={sigUrl(code, p.id)} alt="" className="h-6 w-16 object-contain" />
+                  <img
+                    src={sigUrl(code, p.id)}
+                    alt=""
+                    onError={(e) => (e.currentTarget.style.visibility = "hidden")} // no drawing: the name beside it is enough
+                    className="h-6 w-16 object-contain"
+                  />
                   {p.name}
                 </button>
               ))}

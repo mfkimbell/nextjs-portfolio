@@ -9,6 +9,17 @@ import { CELL, DISPLAY, GOLD, hardShadow, money, type Snapshot } from "./shared"
 type Player = Snapshot["players"][number];
 export const sigUrl = (code: string, playerId: string) => `/api/jeopardy/${code}/sig/${playerId}`;
 
+/** A player's drawn name, or their typed name if there's no drawing (e.g. they joined before drawings existed). */
+export function Signature({ code, player, className = "" }: { code: string; player: Player; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed)
+    return <span className={`${className} flex items-center justify-center truncate font-bold text-white`}>{player.name}</span>;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- tiny dynamic PNGs, next/image adds nothing here
+    <img src={sigUrl(code, player.id)} alt={player.name} onError={() => setFailed(true)} className={`${className} object-contain`} />
+  );
+}
+
 const SIG_W = 600;
 const SIG_H = 200;
 
@@ -99,8 +110,7 @@ export function Podium({
       <div className={`bg-[#04086e] shadow-[inset_0_0_20px_rgba(0,0,0,0.7)] flex items-center justify-center gap-1 px-3 ${big ? "h-40" : "h-20 lg:h-24"}`}>
         {players.length ? (
           players.slice(0, 4).map((p) => (
-            // eslint-disable-next-line @next/next/no-img-element -- tiny dynamic PNGs, next/image adds nothing here
-            <img key={p.id} src={sigUrl(code, p.id)} alt={p.name} className="h-full min-w-0 flex-1 object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]" />
+            <Signature key={p.id} code={code} player={p} className="h-full min-w-0 flex-1 drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]" />
           ))
         ) : (
           <span className="text-white/40 text-xs">no players yet</span>
