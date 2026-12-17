@@ -12,8 +12,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
   if (!Number.isFinite(ms) || ms < 0 || ms > 60_000) return NextResponse.json({ error: "bad reaction time" }, { status: 400 });
   const player = await prisma.jeopardyPlayer.findFirst({ where: { id: String(playerId), code: game.code } });
   if (!player) return NextResponse.json({ error: "not in this game" }, { status: 403 });
+  // A team that already answered this clue wrong sits out (the phone hides the button too).
+  if (game.state.lockedTeams.includes(player.teamId)) return NextResponse.json({ accepted: false });
   await prisma.jeopardyBuzz
-    .create({ data: { code: game.code, round, playerId: player.id, reactionMs: ms } })
+    // createdAt from this server's clock, the same clock the buzz window is checked against
+    // (the database's own clock can drift from it).
+    .create({ data: { code: game.code, round, playerId: player.id, reactionMs: ms, createdAt: new Date() } })
     .catch(() => {}); // unique(code, round, playerId): first tap per round wins
   return NextResponse.json({ accepted: true });
 }
