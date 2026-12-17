@@ -50,14 +50,42 @@ export function useGame(code: string, key?: string | null, onSnapshot?: (s: Snap
 }
 
 export const money = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(n).toLocaleString()}`;
-const shadow = { textShadow: "3px 3px 0 #000" };
+
+// Look of the show: deep-blue CRT cells on black gridlines, gold dollar values, white serif clues.
+export const DISPLAY = "font-[family-name:var(--font-jeo-display)]";
+export const SERIF = "font-[family-name:var(--font-jeo-clue)]";
+export const GOLD = "text-[#E8B53D]";
+export const CELL =
+  "bg-[radial-gradient(ellipse_at_center,#1b28ff_0%,#060CE9_60%,#0208a6_100%)] shadow-[inset_0_0_24px_rgba(0,0,0,0.55)]";
+export const hardShadow = (px: number) => ({ textShadow: `${px}px ${px}px 0 #000` });
+
+export function Logo({ small }: { small?: boolean }) {
+  return (
+    <h1
+      className={`${DISPLAY} font-bold uppercase italic tracking-tight text-white leading-none ${small ? "text-6xl" : "text-[clamp(4rem,12vw,11rem)]"}`}
+      style={{ textShadow: "3px 3px 0 #060CE9, 6px 6px 0 #04086e, 9px 9px 0 #000" }}
+    >
+      Jeopardy!
+    </h1>
+  );
+}
 
 export function Board({ state, onPick }: { state: GameState; onPick?: (cat: number, clue: number) => void }) {
   const rows = Math.max(...state.board.map((c) => c.clues.length));
   return (
-    <div className="grid gap-1.5 w-full" style={{ gridTemplateColumns: `repeat(${state.board.length}, minmax(0, 1fr))` }}>
+    <div
+      className="grid gap-[5px] bg-black w-full flex-1 min-h-0"
+      style={{
+        gridTemplateColumns: `repeat(${state.board.length}, minmax(0, 1fr))`,
+        gridTemplateRows: `minmax(0, 1.15fr) repeat(${rows}, minmax(0, 1fr))`,
+      }}
+    >
       {state.board.map((c, ci) => (
-        <div key={ci} className="bg-[#060CE9] text-white font-bold uppercase text-center flex items-center justify-center p-2 min-h-[4.5rem] text-sm sm:text-base lg:text-xl leading-tight">
+        <div
+          key={ci}
+          className={`${CELL} ${DISPLAY} mb-[6px] flex items-center justify-center text-center px-2 py-2 uppercase font-bold leading-[1.05] tracking-wide text-[clamp(0.8rem,1.9vw,2.2rem)]`}
+          style={hardShadow(2)}
+        >
           {c.name}
         </div>
       ))}
@@ -70,8 +98,8 @@ export function Board({ state, onPick }: { state: GameState; onPick?: (cat: numb
               key={`${ci}-${qi}`}
               disabled={used || !onPick}
               onClick={() => onPick?.(ci, qi)}
-              className="bg-[#060CE9] text-[#FFCC00] font-black text-2xl sm:text-3xl lg:text-5xl min-h-[4.5rem] lg:min-h-[6.5rem] enabled:hover:bg-[#2a30ff] enabled:cursor-pointer disabled:cursor-default"
-              style={shadow}
+              className={`${CELL} ${DISPLAY} ${GOLD} font-bold flex items-center justify-center text-[clamp(1.5rem,5vw,5.5rem)] leading-none enabled:cursor-pointer enabled:hover:brightness-125 disabled:cursor-default transition`}
+              style={hardShadow(4)}
             >
               {used ? "" : `$${clue.value}`}
             </button>
@@ -82,26 +110,38 @@ export function Board({ state, onPick }: { state: GameState; onPick?: (cat: numb
   );
 }
 
-export function ClueCard({ state, showAnswer }: { state: GameState; showAnswer?: boolean }) {
+/** The full-screen clue. `answer` shows the answer underneath (host always; everyone once revealed). */
+export function ClueCard({ state, answer, compact }: { state: GameState; answer?: boolean; compact?: boolean }) {
   const clue = state.current ? state.board[state.current.cat]?.clues[state.current.clue] : null;
   if (!clue) return null;
   const special = multiplierName(clue.multiplier);
+  const showAnswer = (answer || state.phase === "answer") && clue.answer;
   return (
-    <div className="bg-[#060CE9] text-white w-full flex-1 flex flex-col items-center justify-center text-center p-8 gap-6 min-h-[50vh]">
-      <div className="text-[#FFCC00] font-bold text-xl lg:text-2xl uppercase">
-        {state.board[state.current!.cat].name} · ${clue.value}
+    <div className={`${CELL} w-full flex-1 min-h-0 flex flex-col items-center justify-center text-center px-[6vw] py-8 gap-[3vh]`}>
+      <div className={`${DISPLAY} ${GOLD} uppercase tracking-wider text-[clamp(1rem,1.8vw,1.8rem)]`} style={hardShadow(2)}>
+        {state.board[state.current!.cat].name} — ${clue.value}
         {clue.multiplier ? ` × ${clue.multiplier}` : ""}
       </div>
       {special && (
-        <div className="text-[#FFCC00] font-black text-4xl lg:text-7xl animate-pulse" style={shadow}>
+        <div
+          className={`${DISPLAY} ${GOLD} font-bold uppercase leading-none ${compact ? "text-4xl" : "text-[clamp(2.5rem,7vw,7rem)]"}`}
+          style={hardShadow(5)}
+        >
           {special}
         </div>
       )}
-      <div className="font-bold uppercase text-3xl lg:text-6xl leading-tight max-w-5xl" style={shadow}>
-        {clue.question}
-      </div>
-      {(showAnswer || state.phase === "answer") && clue.answer && (
-        <div className="text-[#FFCC00] font-bold text-2xl lg:text-4xl">{clue.answer}</div>
+      {clue.question && (
+        <div
+          className={`${SERIF} uppercase leading-[1.25] max-w-[60ch] ${compact ? "text-[clamp(1.1rem,2.2vw,2rem)]" : "text-[clamp(1.6rem,4vw,4.25rem)]"}`}
+          style={hardShadow(compact ? 2 : 4)}
+        >
+          {clue.question}
+        </div>
+      )}
+      {showAnswer && (
+        <div className={`${SERIF} ${GOLD} uppercase ${compact ? "text-2xl" : "text-[clamp(1.4rem,3vw,3rem)]"}`} style={hardShadow(3)}>
+          {clue.answer}
+        </div>
       )}
     </div>
   );

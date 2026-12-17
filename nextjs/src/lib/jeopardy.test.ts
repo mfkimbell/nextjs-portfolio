@@ -12,7 +12,7 @@ const players = [
   { id: "b", name: "Bob", teamId: "t2" },
 ];
 const openOn = (cat: number, clue: number) =>
-  act(act(act(newGameState(), { type: "start" }), { type: "pick", cat, clue }), { type: "openBuzzers" });
+  act(act(newGameState(), { type: "start" }), { type: "pick", cat, clue });
 
 describe("jeopardy buzz resolution", () => {
   it("waits for the window, then the fastest reaction wins even if it arrived later", () => {
@@ -30,8 +30,11 @@ describe("jeopardy buzz resolution", () => {
     s = resolveBuzzes(s, [{ playerId: "b", reactionMs: 1, receivedAt: 0 }], players, 10_000)!;
     s = act(s, { type: "judge", correct: false });
     assert.equal(s.teams[1].score, -100);
-    s = act(s, { type: "openBuzzers" });
+    assert.equal(s.phase, "open"); // buzzers reopen on their own for the other team
+    assert.equal(s.round, 2);
     assert.equal(resolveBuzzes(s, [{ playerId: "b", reactionMs: 1, receivedAt: 0 }], players, 10_000), null);
+    s = resolveBuzzes(s, [{ playerId: "a", reactionMs: 1, receivedAt: 0 }], players, 10_000)!;
+    assert.equal(act(s, { type: "judge", correct: false }).phase, "answer"); // every team missed → reveal
   });
 });
 

@@ -4,7 +4,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import type { ScoreEvent, Team } from "@/lib/jeopardy";
-import { money, type Snapshot } from "./shared";
+import { CELL, DISPLAY, GOLD, hardShadow, money, type Snapshot } from "./shared";
 
 type Player = Snapshot["players"][number];
 export const sigUrl = (code: string, playerId: string) => `/api/jeopardy/${code}/sig/${playerId}`;
@@ -41,7 +41,7 @@ export function SignaturePad({ onChange }: { onChange: (png: string | null) => v
         ref={canvas}
         width={SIG_W}
         height={SIG_H}
-        className="w-full aspect-[3/1] bg-[#0a1a9e] border-4 border-[#1d1d6b] rounded touch-none"
+        className="w-full aspect-[3/1] bg-[#04086e] shadow-[inset_0_0_20px_rgba(0,0,0,0.7)] border-4 border-black rounded touch-none"
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           last.current = point(e);
@@ -67,7 +67,7 @@ export function SignaturePad({ onChange }: { onChange: (png: string | null) => v
   );
 }
 
-/** One podium: lit score box on top, drawn names on the front panel, team name on the base. */
+/** One podium: lit score display on top, drawn names on the front panel, team name on the wood base. */
 export function Podium({
   code,
   team,
@@ -85,47 +85,54 @@ export function Podium({
   dim?: boolean;
   big?: boolean;
 }) {
+  const value = score ?? team.score;
   return (
-    <div className={`flex flex-col ${big ? "w-[min(85vw,30rem)]" : "w-44 lg:w-56"} ${dim ? "opacity-50" : ""}`}>
+    <div
+      className={`flex flex-col rounded-t-md overflow-hidden transition ${big ? "w-[min(85vw,30rem)]" : "w-40 lg:w-52"} ${dim ? "opacity-40" : ""} ${highlight ? "ring-4 ring-[#E8B53D] shadow-[0_0_30px_rgba(232,181,61,0.6)]" : ""}`}
+    >
       <div
-        className={`bg-[#060CE9] border-[6px] ${highlight ? "border-[#FFCC00]" : "border-[#1d1d6b]"} text-center font-black tabular-nums ${big ? "text-6xl py-4" : "text-3xl py-2"} ${(score ?? team.score) < 0 ? "text-red-400" : "text-white"}`}
-        style={{ textShadow: "2px 2px 0 #000" }}
+        className={`${CELL} ${DISPLAY} border-b-4 border-black text-center font-bold tabular-nums leading-none ${big ? "text-7xl py-5" : "text-4xl py-3"} ${value < 0 ? "text-red-400" : "text-white"}`}
+        style={hardShadow(big ? 4 : 3)}
       >
-        {money(score ?? team.score)}
+        {money(value)}
       </div>
-      <div className={`bg-[#0a1a9e] border-x-[6px] border-[#1d1d6b] flex items-center justify-center gap-1 px-2 ${big ? "h-40" : "h-20 lg:h-24"}`}>
+      <div className={`bg-[#04086e] shadow-[inset_0_0_20px_rgba(0,0,0,0.7)] flex items-center justify-center gap-1 px-3 ${big ? "h-40" : "h-20 lg:h-24"}`}>
         {players.length ? (
           players.slice(0, 4).map((p) => (
             // eslint-disable-next-line @next/next/no-img-element -- tiny dynamic PNGs, next/image adds nothing here
-            <img key={p.id} src={sigUrl(code, p.id)} alt={p.name} className="h-full min-w-0 flex-1 object-contain" />
+            <img key={p.id} src={sigUrl(code, p.id)} alt={p.name} className="h-full min-w-0 flex-1 object-contain drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]" />
           ))
         ) : (
           <span className="text-white/40 text-xs">no players yet</span>
         )}
       </div>
-      <div className={`bg-gradient-to-b from-[#c9a46c] to-[#7d5a30] text-black font-bold uppercase text-center truncate px-2 ${big ? "text-2xl py-3" : "text-xs py-2"}`}>
+      <div
+        className={`${DISPLAY} bg-[linear-gradient(180deg,#d8b27a,#a87b45_45%,#6e4a22)] text-[#2b1a08] font-bold uppercase tracking-wider text-center truncate px-2 ${big ? "text-2xl py-3" : "text-sm py-2"}`}
+      >
         {team.name}
       </div>
     </div>
   );
 }
 
-/** The row of podiums along the bottom of the screen. */
+/** The row of podiums along the bottom. `step` sets the host's −/+ buttons (current clue's worth). */
 export function Podiums({
   code,
   state,
   players,
   onAdjust,
+  step = 100,
 }: {
   code: string;
   state: Snapshot["state"];
   players: Player[];
   onAdjust?: (teamId: string, delta: number) => void;
+  step?: number;
 }) {
   return (
-    <div className="flex flex-wrap gap-4 justify-center items-end w-full">
+    <div className="flex flex-wrap gap-5 justify-center items-end w-full">
       {state.teams.map((t) => (
-        <div key={t.id} className="flex flex-col items-center gap-1">
+        <div key={t.id} className="flex flex-col items-center gap-2">
           <Podium
             code={code}
             team={t}
@@ -134,12 +141,12 @@ export function Podiums({
             dim={state.lockedTeams.includes(t.id) && state.phase !== "board" && state.phase !== "answer"}
           />
           {onAdjust && (
-            <div className="flex gap-2">
-              <button className="px-2 bg-white/15 hover:bg-white/30 text-white" onClick={() => onAdjust(t.id, -100)}>
-                −100
+            <div className={`${DISPLAY} flex gap-2 w-full`}>
+              <button className="flex-1 py-1.5 rounded bg-red-800/80 hover:bg-red-700 font-bold" onClick={() => onAdjust(t.id, -step)}>
+                −{money(step)}
               </button>
-              <button className="px-2 bg-white/15 hover:bg-white/30 text-white" onClick={() => onAdjust(t.id, 100)}>
-                +100
+              <button className="flex-1 py-1.5 rounded bg-green-800/80 hover:bg-green-700 font-bold" onClick={() => onAdjust(t.id, step)}>
+                +{money(step)}
               </button>
             </div>
           )}
@@ -207,14 +214,14 @@ function FlashBody({ code, event, snap }: { code: string; event: ScoreEvent; sna
   const shown = scorer ? [scorer] : snap.players.filter((p) => p.teamId === team.id);
   return (
     <motion.div
-      className="fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center gap-6 p-4"
+      className="fixed inset-0 z-50 bg-[radial-gradient(ellipse_at_center,rgba(6,12,233,0.55),rgba(0,0,0,0.92)_65%)] flex flex-col items-center justify-center gap-6 p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
       <motion.div
-        className="text-[#FFCC00] font-black text-5xl lg:text-7xl"
-        style={{ textShadow: "4px 4px 0 #000" }}
+        className={`${DISPLAY} ${GOLD} font-bold text-6xl lg:text-8xl`}
+        style={hardShadow(5)}
         initial={{ y: 30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3 }}
@@ -225,11 +232,14 @@ function FlashBody({ code, event, snap }: { code: string; event: ScoreEvent; sna
         initial={{ scale: 0.6, y: 80 }}
         animate={{ scale: [0.6, 1.06, 1], y: 0 }}
         transition={{ duration: 0.6 }}
-        className="drop-shadow-[0_0_40px_rgba(255,204,0,0.55)]"
       >
         <Podium code={code} team={team} players={shown} score={score} highlight big />
       </motion.div>
-      {scorer && <div className="text-white text-2xl lg:text-4xl font-bold">{scorer.name}</div>}
+      {scorer && (
+        <div className={`${DISPLAY} uppercase tracking-wider text-3xl lg:text-5xl font-bold`} style={hardShadow(3)}>
+          {scorer.name}
+        </div>
+      )}
     </motion.div>
   );
 }

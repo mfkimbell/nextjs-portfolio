@@ -1,10 +1,7 @@
 "use client";
 import { use, useEffect, useRef, useState } from "react";
 import { Podium, ScoreFlash, SignaturePad, useScoreFlash } from "../../podium";
-import { playerIdFor, useGame, type Snapshot } from "../../shared";
-
-// Real Jeopardy penalizes ringing in early; tapping before the buzzers open locks you out briefly.
-const EARLY_LOCKOUT_MS = 250;
+import { DISPLAY, GOLD, hardShadow, Logo, playerIdFor, useGame, type Snapshot } from "../../shared";
 
 export default function PlayPage({ params }: { params: Promise<{ code: string }> }) {
   const code = use(params).code.toUpperCase();
@@ -36,11 +33,13 @@ export default function PlayPage({ params }: { params: Promise<{ code: string }>
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-dvh bg-[#060CE9] text-white flex flex-col items-center justify-center gap-6 p-6 text-center text-2xl font-bold">
+    <main className="min-h-dvh bg-[radial-gradient(ellipse_at_top,#1b28ff,#060CE9_45%,#02055e)] flex flex-col items-center justify-center gap-5 p-6 text-center text-2xl font-bold">
       {children}
     </main>
   );
 }
+
+const LABEL = `${DISPLAY} uppercase tracking-wider text-white/80 text-base`;
 
 function JoinForm({ code, snap, onJoined }: { code: string; snap: Snapshot; onJoined: (id: string) => void }) {
   const [name, setName] = useState("");
@@ -59,19 +58,24 @@ function JoinForm({ code, snap, onJoined }: { code: string; snap: Snapshot; onJo
   };
   return (
     <Shell>
-      <div className="text-[#FFCC00] text-4xl font-black">ROOM {code}</div>
+      <Logo small />
       <input
         value={name}
         onChange={(e) => setName(e.target.value.slice(0, 20))}
         placeholder="Your name"
-        className="text-center text-2xl py-3 px-4 bg-white text-black rounded w-full max-w-xs"
+        className={`${DISPLAY} text-center text-2xl uppercase tracking-wide py-3 px-4 bg-white text-black rounded w-full max-w-sm`}
       />
-      <div className="text-base font-normal -mb-4">Draw your name with your finger</div>
+      <div className={`${LABEL} -mb-3`}>Sign in — draw your name</div>
       <SignaturePad onChange={setSignature} />
-      <div className="text-base font-normal">Pick your team</div>
-      <div className="flex flex-col gap-3 w-full max-w-xs">
+      <div className={LABEL}>Pick your team</div>
+      <div className="flex flex-col gap-3 w-full max-w-sm">
         {snap.state.teams.map((t) => (
-          <button key={t.id} disabled={!name.trim() || !signature} onClick={() => join(t.id)} className="bg-[#FFCC00] text-black font-black py-3 rounded disabled:opacity-40">
+          <button
+            key={t.id}
+            disabled={!name.trim() || !signature}
+            onClick={() => join(t.id)}
+            className={`${DISPLAY} uppercase tracking-wider bg-[#E8B53D] text-black font-bold text-2xl py-3 rounded disabled:opacity-40`}
+          >
             {t.name}
           </button>
         ))}
@@ -97,26 +101,18 @@ function Buzzer({
   const s = snap.state;
   const team = s.teams.find((t) => t.id === me.teamId);
   const [buzzedRound, setBuzzedRound] = useState(-1);
-  const [lockedUntil, setLockedUntil] = useState(0);
-  const [, rerender] = useState(0);
 
   const wonIt = s.phase === "judging" && s.winner?.playerId === me.id;
   useEffect(() => {
     if (wonIt) navigator.vibrate?.(200);
   }, [wonIt]);
 
-  const teamLocked = s.lockedTeams.includes(me.teamId) && (s.phase === "open" || s.phase === "reading");
+  const teamLocked = s.lockedTeams.includes(me.teamId) && s.phase === "open";
   const open = s.phase === "open" && !teamLocked;
   const alreadyBuzzed = buzzedRound === s.round && s.phase === "open";
 
   const tap = () => {
     const now = performance.now();
-    if (now < lockedUntil) return;
-    if (s.phase === "reading" && !teamLocked) {
-      setLockedUntil(now + EARLY_LOCKOUT_MS);
-      setTimeout(() => rerender((n) => n + 1), EARLY_LOCKOUT_MS);
-      return;
-    }
     if (!open || alreadyBuzzed || openSeen.current?.round !== s.round) return;
     setBuzzedRound(s.round);
     fetch(`/api/jeopardy/${code}/buzz`, {
@@ -126,17 +122,20 @@ function Buzzer({
     });
   };
 
-  let label = "WAIT";
-  let color = "bg-gray-600";
-  if (performance.now() < lockedUntil) [label, color] = ["TOO EARLY", "bg-red-700"];
-  else if (teamLocked) [label, color] = ["LOCKED OUT", "bg-gray-800"];
-  else if (alreadyBuzzed) [label, color] = ["BUZZED!", "bg-[#FFCC00] text-black"];
-  else if (open) [label, color] = ["BUZZ", "bg-red-600 active:bg-red-800"];
-  else if (wonIt) [label, color] = ["YOU'RE UP!", "bg-green-600"];
-  else if (s.phase === "judging" && s.winner) [label, color] = [`${s.winner.name.toUpperCase()} BUZZED`, "bg-gray-700"];
+  let label = "Wait";
+  let look = "bg-[#04086e] text-white/40";
+  if (teamLocked) [label, look] = ["Locked out", "bg-neutral-800 text-white/40"];
+  else if (alreadyBuzzed) [label, look] = ["Buzzed!", "bg-[#E8B53D] text-black"];
+  else if (open)
+    [label, look] = [
+      "Buzz",
+      "bg-[radial-gradient(circle_at_50%_40%,#ff4d4d,#c40000_60%,#7a0000)] text-white shadow-[0_0_60px_rgba(255,0,0,0.5)] active:scale-[0.97]",
+    ];
+  else if (wonIt) [label, look] = ["You're up!", "bg-green-600 text-white"];
+  else if (s.phase === "judging" && s.winner) [label, look] = [`${s.winner.name} buzzed`, "bg-[#04086e] text-white/70"];
 
   return (
-    <main className="h-dvh bg-black text-white flex flex-col select-none touch-manipulation">
+    <main className="h-dvh flex flex-col select-none touch-manipulation">
       {team && (
         <div className="flex justify-center pt-4">
           <Podium code={code} team={team} players={[me]} highlight={s.winner?.playerId === me.id} />
@@ -144,12 +143,12 @@ function Buzzer({
       )}
       <button
         onPointerDown={tap}
-        className={`flex-1 m-4 rounded-3xl text-5xl font-black transition-colors ${color}`}
-        style={{ WebkitTapHighlightColor: "transparent" }}
+        className={`${DISPLAY} flex-1 m-4 rounded-[2rem] border-4 border-black uppercase font-bold tracking-wider text-6xl transition ${look}`}
+        style={{ WebkitTapHighlightColor: "transparent", ...hardShadow(open && !alreadyBuzzed ? 3 : 0) }}
       >
         {label}
       </button>
-      <div className="text-center text-sm text-white/50 pb-3 h-8">{error ?? `Room ${code}`}</div>
+      <div className={`${DISPLAY} ${GOLD} text-center text-sm uppercase tracking-wider pb-3 h-8`}>{error ?? `Room ${code}`}</div>
     </main>
   );
 }

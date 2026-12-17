@@ -16,8 +16,7 @@ export type Buzz = { playerId: string; reactionMs: number; receivedAt: number };
 export type Phase =
   | "setup" // host is naming teams; phones can already join
   | "board" // choosing a clue
-  | "reading" // clue on screen, buzzers locked
-  | "open" // buzzers live
+  | "open" // clue on screen, buzzers live
   | "judging" // someone buzzed first, host marks right/wrong
   | "answer"; // answer revealed, back to board next
 
@@ -96,12 +95,16 @@ export const newGameState = (): GameState => ({
 export const clueKey = (cat: number, clue: number) => `${cat}-${clue}`;
 export const currentClue = (s: GameState) => (s.current ? s.board[s.current.cat]?.clues[s.current.clue] ?? null : null);
 const points = (c: Clue) => c.value * (c.multiplier ?? 1);
+/** What the clue on screen is worth (value × multiplier), or null on the board. */
+export const currentPoints = (s: GameState) => {
+  const c = currentClue(s);
+  return c ? points(c) : null;
+};
 
 export type HostAction =
   | { type: "setTeams"; names: string[] }
   | { type: "start" }
   | { type: "pick"; cat: number; clue: number }
-  | { type: "openBuzzers" }
   | { type: "judge"; correct: boolean }
   /** Host says who got the current clue right, buzzer or not. `playerId` null = the team as a whole. */
   | { type: "award"; teamId: string; playerId: string | null }
@@ -124,18 +127,20 @@ export function applyHostAction(s: GameState, a: HostAction): GameState | string
       if (s.phase !== "board") return "can only pick from the board";
       if (!s.board[a.cat]?.clues[a.clue]) return "no such clue";
       if (s.used.includes(clueKey(a.cat, a.clue))) return "clue already used";
-      return { ...s, phase: "reading", current: { cat: a.cat, clue: a.clue }, lockedTeams: [], winner: null };
+      // Buzzers go live the moment the clue is up.
+      return { ...s, phase: "open", round: s.round + 1, current: { cat: a.cat, clue: a.clue }, lockedTeams: [], winner: null };
     }
-    case "openBuzzers":
-      if (s.phase !== "reading") return "buzzers open only while a clue is up";
-      return { ...s, phase: "open", round: s.round + 1, winner: null };
     case "judge": {
       const clue = currentClue(s);
       if (s.phase !== "judging" || !s.winner || !clue) return "nobody to judge";
       if (a.correct) return awardClue(s, s.winner.teamId, s.winner.playerId);
       const teams = s.teams.map((t) => (t.id === s.winner!.teamId ? { ...t, score: t.score - points(clue) } : t));
-      // Wrong: lock that team out and go back to the read state; host reopens buzzers.
-      return { ...s, teams, phase: "reading", lockedTeams: [...s.lockedTeams, s.winner.teamId], winner: null };
+      // Wrong: lock that team out and reopen buzzers for everyone else (new round), or
+      // reveal the answer if no team is left to try.
+      const lockedTeams = [...s.lockedTeams, s.winner.teamId];
+      const next = { ...s, teams, lockedTeams, winner: null };
+      if (teams.every((t) => lockedTeams.includes(t.id))) return finishClue(next);
+      return { ...next, phase: "open", round: s.round + 1 };
     }
     case "award":
       if (!currentClue(s) || s.phase === "board" || s.phase === "answer") return "no clue up to award";
