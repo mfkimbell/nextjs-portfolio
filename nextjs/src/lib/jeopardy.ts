@@ -2,6 +2,8 @@
 // No sockets: every screen polls GET /api/jeopardy/[code]. State changes only via
 // `applyHostAction` (host) and `resolveBuzzes` (whoever polls after the buzz window).
 
+import { PICKED_BOARD } from "./jeopardy-board.ts";
+
 export type Clue = {
   value: number;
   question: string;
@@ -44,16 +46,8 @@ export const POLL_MS = 400;
 const MULTIPLIER_NAMES: Record<number, string> = { 2: "DOUBLE", 3: "TRIPLE", 4: "QUADRUPLE" };
 export const multiplierName = (m?: number) => (m && MULTIPLIER_NAMES[m] ? `${MULTIPLIER_NAMES[m]} JEOPARDY!` : null);
 
-const VALUES = [100, 200, 300, 400, 500];
-const placeholder = (name: string): Category => ({
-  name,
-  clues: VALUES.map((value) => ({ value, question: `${name} for ${value} (placeholder)`, answer: "TBD" })),
-});
-
-// Categories are placeholders until chosen.
-export const DEFAULT_BOARD: Category[] = ["Category 1", "Category 2", "Category 3", "Category 4", "Category 5", "Category 6"].map(
-  placeholder,
-);
+// The six picked categories, generated from the question picker.
+export const DEFAULT_BOARD: Category[] = PICKED_BOARD;
 
 /**
  * The double, triple and quadruple Jeopardy clues. They aren't part of any category's
