@@ -36,6 +36,14 @@ function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
   return (
     <main className="min-h-dvh flex flex-col gap-4 p-3">
       {s.phase === "setup" && <Setup snap={snap} send={send} />}
+      {s.phase !== "setup" && (
+        <button
+          className={`${BTN} self-center text-base py-2 ${s.hideQuestion ? "bg-red-700 hover:bg-red-600" : "bg-white/15 hover:bg-white/25"}`}
+          onClick={() => send({ type: "setHideQuestion", hidden: !s.hideQuestion })}
+        >
+          {s.hideQuestion ? "Question hidden on TV — show it" : "Hide question on TV"}
+        </button>
+      )}
       {s.phase === "board" && (
         <div className="h-[68vh] flex">
           <Board state={s} onPick={(cat, clue) => send({ type: "pick", cat, clue })} />

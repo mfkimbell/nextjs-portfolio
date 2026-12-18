@@ -10,6 +10,7 @@ const act = (s: GameState, a: Parameters<typeof applyHostAction>[1]) => {
 const players = [
   { id: "a", name: "Ann", teamId: "t1" },
   { id: "b", name: "Bob", teamId: "t2" },
+  { id: "c", name: "Cy", teamId: "t3" },
 ];
 /** A started game with no random specials, plus an optional multiplier on one known square. */
 const fresh = (special?: { cat: number; clue: number; m: number }) => {
@@ -40,6 +41,9 @@ describe("jeopardy buzz resolution", () => {
     assert.equal(s.round, 2);
     assert.equal(resolveBuzzes(s, [{ playerId: "b", reactionMs: 1, receivedAt: 0 }], players, 10_000), null);
     s = resolveBuzzes(s, [{ playerId: "a", reactionMs: 1, receivedAt: 0 }], players, 10_000)!;
+    s = act(s, { type: "judge", correct: false });
+    assert.equal(s.phase, "open"); // third team still in
+    s = resolveBuzzes(s, [{ playerId: "c", reactionMs: 1, receivedAt: 0 }], players, 10_000)!;
     assert.equal(act(s, { type: "judge", correct: false }).phase, "answer"); // every team missed → reveal
   });
 });
@@ -88,6 +92,19 @@ describe("jeopardy scoring", () => {
     assert.equal(publicState(judging).board[0].clues[0].question, "");
     assert.ok(publicState(act(judging, { type: "judge", correct: true })).board[0].clues[0].question);
   });
+
+  it("host can hide and unhide the question on the TV, and it sticks across clues", () => {
+    let s = act(openOn(0, 0), { type: "setHideQuestion", hidden: true });
+    assert.equal(publicState(s).board[0].clues[0].question, "");
+    assert.ok(s.board[0].clues[0].question); // host still sees it
+    s = act(act(s, { type: "reveal" }), { type: "backToBoard" });
+    s = act(s, { type: "pick", cat: 1, clue: 0 });
+    assert.equal(publicState(s).board[1].clues[0].question, "");
+    s = act(s, { type: "setHideQuestion", hidden: false });
+    assert.ok(publicState(s).board[1].clues[0].question);
+  });
+
+  it("new games have three teams", () => assert.equal(newGameState().teams.length, 3));
 
   it("public state hides answers and special-clue locations", () => {
     const pub = publicState(act(newGameState(), { type: "start" }));

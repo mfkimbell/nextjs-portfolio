@@ -35,6 +35,8 @@ export type GameState = {
   winner: { playerId: string; teamId: string; name: string; reactionMs: number } | null;
   /** Latest correct answer. Screens play the podium flash when `seq` changes. */
   lastScore?: ScoreEvent;
+  /** Host toggle: keep the question off the TV (the host reads it aloud). Sticks across clues. */
+  hideQuestion?: boolean;
 };
 
 export type ScoreEvent = { seq: number; teamId: string; playerId: string | null; from: number; to: number };
@@ -72,6 +74,7 @@ export const SPECIALS: (Omit<Clue, "value"> & { multiplier: number })[] = [
 export const DEFAULT_TEAMS: Team[] = [
   { id: "t1", name: "Team 1", score: 0 },
   { id: "t2", name: "Team 2", score: 0 },
+  { id: "t3", name: "Team 3", score: 0 },
 ];
 
 /**
@@ -120,6 +123,7 @@ export type HostAction =
   /** Host says who got the current clue right, buzzer or not. `playerId` null = the team as a whole. */
   | { type: "award"; teamId: string; playerId: string | null }
   | { type: "reveal" }
+  | { type: "setHideQuestion"; hidden: boolean }
   | { type: "backToBoard" }
   | { type: "adjustScore"; teamId: string; delta: number };
 
@@ -160,6 +164,8 @@ export function applyHostAction(s: GameState, a: HostAction): GameState | string
     case "reveal":
       if (!s.current) return "no clue up";
       return finishClue(s);
+    case "setHideQuestion":
+      return { ...s, hideQuestion: a.hidden };
     case "backToBoard":
       return { ...s, phase: "board", current: null, winner: null, lockedTeams: [] };
     case "adjustScore":
@@ -210,11 +216,12 @@ export function resolveBuzzes(
 
 /**
  * What non-host screens see: answers stripped until revealed, and the question pulled the
- * moment anyone buzzes (`buzzed`), so it's gone while that player answers.
+ * moment anyone buzzes (`buzzed`), so it's gone while that player answers, or whenever the
+ * host has hidden it.
  */
 export function publicState(s: GameState, buzzed = false): GameState {
   const reveal = s.phase === "answer";
-  const hideQ = buzzed || s.phase === "judging";
+  const hideQ = s.hideQuestion || buzzed || s.phase === "judging";
   return {
     ...s,
     board: s.board.map((c, ci) => ({
