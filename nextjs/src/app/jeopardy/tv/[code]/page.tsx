@@ -1,5 +1,6 @@
 "use client";
 import { use } from "react";
+import { useSoundEffects, useThinkMusic } from "../../music";
 import { Podiums, ScoreFlash, useScoreFlash } from "../../podium";
 import { Board, ClueCard, DISPLAY, GOLD, hardShadow, Logo, useGame } from "../../shared";
 
@@ -8,6 +9,9 @@ export default function TvPage({ params }: { params: Promise<{ code: string }> }
   const code = use(params).code.toUpperCase();
   const { snap, error } = useGame(code);
   const flash = useScoreFlash(snap);
+  // Plays while buzzers are live; stops the moment anyone buzzes.
+  const music = useThinkMusic(snap?.state.phase === "open" && !snap.buzzed);
+  useSoundEffects(snap);
   if (!snap) return <main className="h-dvh p-8 text-2xl">{error ?? "Loading…"}</main>;
   const s = snap.state;
   const winnerTeam = s.teams.find((t) => t.id === s.winner?.teamId);
@@ -39,6 +43,11 @@ export default function TvPage({ params }: { params: Promise<{ code: string }> }
       )}
       <Podiums code={code} state={s} players={snap.players} />
       <ScoreFlash code={code} event={flash} snap={snap} />
+      {!music.enabled && (
+        <button onClick={music.enable} className={`${DISPLAY} fixed top-3 right-3 uppercase tracking-wider bg-white/15 hover:bg-white/25 rounded px-4 py-2`}>
+          🔊 Sound on
+        </button>
+      )}
     </main>
   );
 }
