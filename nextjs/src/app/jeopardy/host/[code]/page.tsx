@@ -20,8 +20,8 @@ const BTN = `${DISPLAY} uppercase tracking-wider font-bold rounded-md px-6 py-3 
 function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
   const { snap, error } = useGame(code, hostKey);
   const [actionErr, setActionErr] = useState("");
-  // Local to this screen: keeps the answer off the host's display in case others can see it.
-  const [showAnswer, setShowAnswer] = useState(false);
+  // Local to this screen: every clue starts with its answer hidden, in case others can see it.
+  const [shownFor, setShownFor] = useState<string | null>(null);
   const send: Send = async (action) => {
     const res = await fetch(`/api/jeopardy/${code}/host`, {
       method: "POST",
@@ -34,6 +34,8 @@ function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
   if (!snap) return <main className="p-8">{error ?? "Loading…"}</main>;
   const s = snap.state;
   const pts = currentPoints(s);
+  const clueId = s.current && `${s.current.cat}-${s.current.clue}`;
+  const showAnswer = !!clueId && shownFor === clueId;
 
   return (
     <main className="min-h-dvh flex flex-col gap-4 p-3">
@@ -57,7 +59,7 @@ function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
             <ClueCard state={s} answer={showAnswer} compact />
           </div>
           {s.phase !== "answer" && (
-            <button className="self-center text-white/70 underline" onClick={() => setShowAnswer(!showAnswer)}>
+            <button className="self-center text-white/70 underline" onClick={() => setShownFor(showAnswer ? null : clueId)}>
               {showAnswer ? "Hide answer" : "Show answer"}
             </button>
           )}
