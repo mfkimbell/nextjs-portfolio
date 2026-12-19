@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jeopardy-local",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd nextjs && DATABASE_URL=postgresql://postgres@localhost:5499/postgres node_modules/.bin/next dev -p 3123"
+      ],
+      "port": 3123
+    },
+    {
+      "name": "jeopardy-picker",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        ".claude/jeopardy-picker/server.py",
+        "4777"
+      ],
+      "port": 4777
+    }
+  ]
+}

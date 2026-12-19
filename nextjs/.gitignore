@@ -43,6 +43,3 @@ next-env.d.ts
 
 # Blender lip-sync verification renders, GLB backups, scratch test files
 .lipsync-renders/
-
-# Jeopardy sounds for local game nights (copyrighted, never commit)
-/public/jeopardy-local/

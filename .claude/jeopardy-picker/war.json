@@ -1,0 +1,257 @@
+{
+ "note": "Least solid: Midnight Mass reaching Rome around 430 and Hippolytus as the earliest Dec 25 source each rest on one Wikipedia line; January 7 is Christmas only for some Orthodox churches.",
+ "items": [
+  {
+   "value": 100,
+   "question": "What three gifts did the Wise Men bring to the child Jesus?",
+   "answer": "Gold, frankincense and myrrh (Matthew 2:11)",
+   "source": "https://en.wikipedia.org/wiki/Magi"
+  },
+  {
+   "value": 100,
+   "question": "On what date is Epiphany celebrated?",
+   "answer": "January 6",
+   "source": "https://en.wikipedia.org/wiki/Epiphany_(holiday)"
+  },
+  {
+   "value": 100,
+   "question": "What animal did Jesus ride into Jerusalem on?",
+   "answer": "A donkey (Matthew 21:1-11)",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+21%3A1-11&version=NIV"
+  },
+  {
+   "value": 100,
+   "question": "In which town was Jesus born, according to Matthew and Luke?",
+   "answer": "Bethlehem (Matthew 2:1)",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV"
+  },
+  {
+   "value": 100,
+   "question": "Which angel told Mary she would bear a son named Jesus?",
+   "answer": "Gabriel (Luke 1:26-31)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+1%3A26-38&version=NIV"
+  },
+  {
+   "value": 100,
+   "question": "With no guest room available, what did Mary lay the newborn Jesus in?",
+   "answer": "A manger (Luke 2:7)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV"
+  },
+  {
+   "value": 100,
+   "question": "Which king ordered the killing of boys in Bethlehem two years old and under?",
+   "answer": "Herod (Herod the Great; Matthew 2:16)",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV"
+  },
+  {
+   "value": 100,
+   "question": "In Luke, who were watching their flocks at night when angels told them Jesus was born?",
+   "answer": "Shepherds (Luke 2:8-12)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV"
+  },
+  {
+   "value": 200,
+   "question": "In which Galilean town did the angel Gabriel visit Mary?",
+   "answer": "Nazareth (Luke 1:26)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+1%3A26-38&version=NIV"
+  },
+  {
+   "value": 200,
+   "question": "Which Roman emperor's census decree brought Joseph and Mary to Bethlehem?",
+   "answer": "Caesar Augustus (Luke 2:1)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV"
+  },
+  {
+   "value": 200,
+   "question": "Saint Nicholas, the inspiration for Santa Claus, was bishop of which city in what is now Turkey?",
+   "answer": "Myra",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "value": 200,
+   "question": "On what date is Saint Nicholas's feast day?",
+   "answer": "December 6",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "value": 200,
+   "question": "To which country did Joseph take Mary and Jesus to escape Herod?",
+   "answer": "Egypt (Matthew 2:13-14)",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV"
+  },
+  {
+   "value": 200,
+   "question": "How many Sundays are there in Advent?",
+   "answer": "Four",
+   "source": "https://en.wikipedia.org/wiki/Advent"
+  },
+  {
+   "value": 200,
+   "question": "The word “Advent” comes from a Latin word meaning what?",
+   "answer": "Coming or arrival (adventus)",
+   "source": "https://en.wikipedia.org/wiki/Advent"
+  },
+  {
+   "value": 200,
+   "question": "What is the French word for a nativity scene, also called a manger scene?",
+   "answer": "A crèche",
+   "source": "https://en.wikipedia.org/wiki/Nativity_scene"
+  },
+  {
+   "value": 300,
+   "question": "Tapped from Boswellia trees, which of the Wise Men's gifts is a resin also called olibanum?",
+   "answer": "Frankincense",
+   "source": "https://en.wikipedia.org/wiki/Frankincense"
+  },
+  {
+   "value": 300,
+   "question": "Gabriel also appeared to which priest to foretell John the Baptist's birth, leaving him unable to speak?",
+   "answer": "Zechariah (Luke 1:11-20)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+1%3A5-25&version=NIV"
+  },
+  {
+   "value": 300,
+   "question": "In 1223, St. Francis of Assisi staged the first live nativity scene near which Italian town?",
+   "answer": "Greccio",
+   "source": "https://en.wikipedia.org/wiki/Nativity_scene"
+  },
+  {
+   "value": 300,
+   "question": "Churches that still keep Christmas on the old Julian calendar celebrate it on what modern date?",
+   "answer": "January 7",
+   "source": "https://en.wikipedia.org/wiki/Christmas"
+  },
+  {
+   "value": 300,
+   "question": "On an Advent wreath, the candle for the third Sunday, Gaudete Sunday, is traditionally which color?",
+   "answer": "Rose (pink)",
+   "source": "https://en.wikipedia.org/wiki/Advent_wreath"
+  },
+  {
+   "value": 300,
+   "question": "Traditionally, how many days does the Christmas season, Christmastide, last?",
+   "answer": "Twelve",
+   "source": "https://en.wikipedia.org/wiki/Christmas"
+  },
+  {
+   "value": 300,
+   "question": "Which feast on February 2, forty days after Christmas, marks Jesus's presentation at the Temple?",
+   "answer": "Candlemas",
+   "source": "https://en.wikipedia.org/wiki/Candlemas"
+  },
+  {
+   "value": 300,
+   "question": "In Matthew 1, which name, meaning “God with us,” is given to the promised child?",
+   "answer": "Immanuel",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+1%3A18-25&version=NIV"
+  },
+  {
+   "value": 400,
+   "question": "Mark 15:23 says Jesus was offered wine mixed with which substance, also one of the Magi's gifts?",
+   "answer": "Myrrh",
+   "source": "https://en.wikipedia.org/wiki/Myrrh"
+  },
+  {
+   "value": 400,
+   "question": "According to Matthew 2:11, in what kind of building did the Magi find the child Jesus?",
+   "answer": "A house (Matthew never mentions a manger or stable)",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV"
+  },
+  {
+   "value": 400,
+   "question": "Despite “We Three Kings,” how many Magi does Matthew's Gospel say visited Jesus?",
+   "answer": "It never says (only three gifts are named)",
+   "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV"
+  },
+  {
+   "value": 400,
+   "question": "Which Austrian priest wrote the words to “Silent Night,” first sung on Christmas Eve 1818?",
+   "answer": "Joseph Mohr",
+   "source": "https://en.wikipedia.org/wiki/Silent_Night"
+  },
+  {
+   "value": 400,
+   "question": "What offering did Mary and Joseph bring to the Temple for her purification in Luke 2:24?",
+   "answer": "A pair of doves or two young pigeons",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV"
+  },
+  {
+   "value": 400,
+   "question": "In the famous legend, St. Nicholas secretly paid the dowries of how many poor daughters?",
+   "answer": "Three",
+   "source": "https://en.wikipedia.org/wiki/Saint_Nicholas"
+  },
+  {
+   "value": 400,
+   "question": "Which religious group's Parliament banned Christmas celebrations in England in 1647?",
+   "answer": "The Puritans (restored in 1660)",
+   "source": "https://en.wikipedia.org/wiki/Christmas"
+  },
+  {
+   "value": 400,
+   "question": "When Jesus was twelve, after how many days did Mary and Joseph find him in the Temple courts?",
+   "answer": "Three days (Luke 2:46)",
+   "source": "https://www.biblegateway.com/passage/?search=Luke+2%3A41-52&version=NIV"
+  },
+  {
+   "value": 500,
+   "question": "The Hebrew word “levonah” names which of the Magi's gifts, burned as an offering in Exodus?",
+   "answer": "Frankincense",
+   "source": "https://en.wikipedia.org/wiki/Frankincense"
+  },
+  {
+   "value": 500,
+   "question": "Midnight Mass reached Rome around 430 at which basilica, named for Jesus's mother?",
+   "answer": "St. Mary Major (Santa Maria Maggiore)",
+   "source": "https://en.wikipedia.org/wiki/Midnight_Mass"
+  },
+  {
+   "value": 500,
+   "question": "Which Moravian bishop began the Christingle tradition in Germany in 1747?",
+   "answer": "Johannes de Watteville",
+   "source": "https://en.wikipedia.org/wiki/Christingle"
+  },
+  {
+   "value": 500,
+   "question": "Which Lutheran pastor in Hamburg created the modern Advent wreath in 1839?",
+   "answer": "Johann Hinrich Wichern",
+   "source": "https://en.wikipedia.org/wiki/Advent_wreath"
+  },
+  {
+   "value": 500,
+   "question": "Writing in the early 3rd century, who is the earliest known source for December 25 as Jesus's birthday?",
+   "answer": "Hippolytus of Rome",
+   "source": "https://en.wikipedia.org/wiki/Nativity_of_Jesus"
+  },
+  {
+   "value": 500,
+   "question": "In 567, which church council made the twelve days from Christmas to Epiphany a festive season?",
+   "answer": "The Council of Tours",
+   "source": "https://en.wikipedia.org/wiki/Christmas"
+  },
+  {
+   "value": 500,
+   "question": "On what date do Western churches keep the Feast of the Holy Innocents?",
+   "answer": "December 28",
+   "source": "https://en.wikipedia.org/wiki/Massacre_of_the_Innocents"
+  },
+  {
+   "value": 500,
+   "question": "In 327, Emperor Constantine commissioned which church over the traditional site of Jesus's birth?",
+   "answer": "The Church of the Nativity",
+   "source": "https://en.wikipedia.org/wiki/Bethlehem"
+  },
+  {
+   "value": 100,
+   "question": "What sign in the sky led the Wise Men to the newborn Jesus?",
+   "answer": "The Star of Bethlehem (Matthew 2:2, 2:9)",
+   "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem"
+  },
+  {
+   "value": 200,
+   "question": "What color is the center candle on an Advent wreath?",
+   "answer": "White (the Christ candle, lit Christmas Eve or Day)",
+   "source": "https://en.wikipedia.org/wiki/Advent_wreath"
+  }
+ ]
+}

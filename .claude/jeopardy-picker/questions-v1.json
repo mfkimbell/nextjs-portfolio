@@ -1,0 +1,2164 @@
+[
+ {
+  "title": "Tradition Tradition",
+  "items": [
+   {
+    "value": null,
+    "question": "What do we always eat or drink on Christmas morning?",
+    "answer": "",
+    "fill": true,
+    "id": "113709c9e2"
+   },
+   {
+    "value": null,
+    "question": "Which of us puts the tree up first, and how early?",
+    "answer": "",
+    "fill": true,
+    "id": "e156885fc3"
+   },
+   {
+    "value": null,
+    "question": "The Christmas movie we watch every single year",
+    "answer": "",
+    "fill": true,
+    "id": "115922dca7"
+   },
+   {
+    "value": null,
+    "question": "The worst gift one of us ever gave the other",
+    "answer": "",
+    "fill": true,
+    "id": "f4cd976a15"
+   },
+   {
+    "value": null,
+    "question": "The ornament with the best (or dumbest) backstory",
+    "answer": "",
+    "fill": true,
+    "id": "90fbcd4a97"
+   },
+   {
+    "value": null,
+    "question": "Which of us is the bigger Grinch about the holidays?",
+    "answer": "",
+    "fill": true,
+    "id": "6475e45514"
+   },
+   {
+    "value": null,
+    "question": "Our holiday party tradition no guest understands",
+    "answer": "",
+    "fill": true,
+    "id": "90e4416213"
+   },
+   {
+    "value": null,
+    "question": "The Christmas song that’s banned in our apartment",
+    "answer": "",
+    "fill": true,
+    "id": "a140999266"
+   },
+   {
+    "value": 100,
+    "question": "Thanks to a 1974 campaign, this fast-food chain is the go-to Christmas dinner in Japan.",
+    "answer": "KFC",
+    "source": "https://qz.com/kfc-christmas-tradition-japan",
+    "note": "also in Capitalism; use once",
+    "id": "cce1e4998a"
+   },
+   {
+    "value": 100,
+    "question": "At 3 p.m. every Christmas Eve, millions of Swedes watch cartoons starring this duck.",
+    "answer": "Donald Duck",
+    "source": "https://en.wikipedia.org/wiki/From_All_of_Us_to_All_of_You",
+    "id": "387c4f7fec"
+   },
+   {
+    "value": 100,
+    "question": "This horned Alpine beast travels with St. Nicholas and swats naughty kids with birch branches.",
+    "answer": "Krampus",
+    "source": "https://en.wikipedia.org/wiki/Krampus",
+    "id": "b01f7e8e6c"
+   },
+   {
+    "value": 100,
+    "question": "Japan’s classic Christmas cake is a cream-covered sponge topped with this red fruit.",
+    "answer": "Strawberries",
+    "source": "https://en.wikipedia.org/wiki/Christmas_in_Japan",
+    "id": "b07ddbaedd"
+   },
+   {
+    "value": 100,
+    "question": "Americans call it German, but 92% of Germans polled had never heard of hiding this ornament in the tree.",
+    "answer": "A pickle",
+    "source": "https://en.wikipedia.org/wiki/Christmas_pickle",
+    "id": "6e1ae61c19"
+   },
+   {
+    "value": 100,
+    "question": "Christmas music starts on September 1 in this country, home of the world’s longest Christmas season.",
+    "answer": "The Philippines",
+    "source": "https://www.cnbc.com/2021/12/21/philippines-the-longest-christmas-celebrations-in-the-world-.html",
+    "id": "9115e35fe5"
+   },
+   {
+    "value": 100,
+    "question": "Many Finnish families take a Christmas trip to this hot, steamy room.",
+    "answer": "The sauna",
+    "source": "https://en.wikipedia.org/wiki/Christmas_in_Finland",
+    "id": "e60271e2f8"
+   },
+   {
+    "value": 100,
+    "question": "On St. Lucia’s Day in Sweden, a girl wears a crown of these.",
+    "answer": "Lit candles",
+    "source": "https://en.wikipedia.org/wiki/Saint_Lucy%27s_Day",
+    "id": "222c76c9b8"
+   },
+   {
+    "value": 200,
+    "question": "Catalan kids feed a blanket-covered log, then beat it until it “poops” out presents. Name the log.",
+    "answer": "Caga Tió",
+    "source": "https://en.wikipedia.org/wiki/Caga_ti%C3%B3",
+    "id": "dcd6013799"
+   },
+   {
+    "value": 200,
+    "question": "This Italian old woman flies a broom on January 5, leaving coal for naughty kids.",
+    "answer": "La Befana",
+    "source": "https://en.wikipedia.org/wiki/Befana",
+    "id": "60991c49d7"
+   },
+   {
+    "value": 200,
+    "question": "Instead of one Santa, Iceland has this many mischievous Yule Lads.",
+    "answer": "13",
+    "source": "https://en.wikipedia.org/wiki/Yule_Lads",
+    "id": "48cc8eaa42"
+   },
+   {
+    "value": 200,
+    "question": "Every December 23 in Oaxaca, people carve elaborate scenes out of this vegetable.",
+    "answer": "Radishes",
+    "source": "https://en.wikipedia.org/wiki/Night_of_the_Radishes",
+    "id": "b74bb5c47f"
+   },
+   {
+    "value": 200,
+    "question": "Every December 7, Guatemalans burn effigies of him to clear out bad luck.",
+    "answer": "The devil",
+    "source": "https://acis.com/blog/international-holiday-traditions-la-quema-del-diablo-guatemala/",
+    "id": "8aaa31f4a6"
+   },
+   {
+    "value": 200,
+    "question": "Norwegians hide these on Christmas Eve so witches can’t steal them to ride.",
+    "answer": "Brooms",
+    "source": "https://masxworld.com/norways-christmas-eve-brooms-a-folklore-tradition-that-refuses-to-disappear/",
+    "id": "b0600c829c"
+   },
+   {
+    "value": 200,
+    "question": "Ukrainian trees get lucky ornaments shaped like this eight-legged creature.",
+    "answer": "Spiders",
+    "source": "https://en.wikipedia.org/wiki/Legend_of_the_Christmas_Spider",
+    "id": "ec953f9637"
+   },
+   {
+    "value": 200,
+    "question": "People in this capital roller-skate to early-morning Christmas mass.",
+    "answer": "Caracas",
+    "source": "https://www.thestar.com.my/news/true-or-not/2024/12/25/quickcheck-is-there-a-city-where-people-roller-skate-to-christmas-mass",
+    "id": "1582bd5774"
+   },
+   {
+    "value": 300,
+    "question": "Every December, the Swedish city of Gävle builds a giant straw one of these, and someone keeps burning it down.",
+    "answer": "Goat",
+    "source": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat",
+    "id": "fcf26649fc"
+   },
+   {
+    "value": 300,
+    "question": "At Czech Christmas, single women toss this over their shoulder; toe toward the door means a wedding.",
+    "answer": "A shoe",
+    "source": "https://www.myczechrepublic.com/culture/czech-holidays-and-traditions/czech-christmas-vanoce/czech-christmas-customs-and-supersitions/",
+    "id": "e5aa814689"
+   },
+   {
+    "value": 300,
+    "question": "This Catalan nativity figure is a peasant in a red cap with his pants down.",
+    "answer": "The Caganer",
+    "source": "https://en.wikipedia.org/wiki/Caganer",
+    "id": "e9aa098f50"
+   },
+   {
+    "value": 300,
+    "question": "In the Welsh Mari Lwyd, revelers carry the decorated skull of this animal door to door.",
+    "answer": "A horse",
+    "source": "https://en.wikipedia.org/wiki/Mari_Lwyd",
+    "id": "6f57b1de48"
+   },
+   {
+    "value": 300,
+    "question": "Danes hide one whole one of these in the Christmas rice pudding; the finder wins a prize.",
+    "answer": "An almond",
+    "source": "https://en.wikipedia.org/wiki/Risalamande",
+    "id": "5ef5cd425a"
+   },
+   {
+    "value": 300,
+    "question": "After Christmas Eve supper, Provence serves this many desserts.",
+    "answer": "13",
+    "source": "https://en.wikipedia.org/wiki/Thirteen_desserts",
+    "id": "68e691914d"
+   },
+   {
+    "value": 300,
+    "question": "The traditional Posadas piñata star has this many points, one per deadly sin.",
+    "answer": "Seven",
+    "source": "https://en.wikipedia.org/wiki/Pi%C3%B1ata",
+    "id": "de674e2237"
+   },
+   {
+    "value": 300,
+    "question": "Naughty Icelandic kids find this in their shoe instead of a gift from the Yule Lads.",
+    "answer": "A rotten potato",
+    "source": "https://en.wikipedia.org/wiki/Icelandic_Christmas_folklore",
+    "id": "d83e344994"
+   },
+   {
+    "value": 400,
+    "question": "Iceland’s Yule Cat eats anyone who didn’t get this before Christmas Eve.",
+    "answer": "New clothes",
+    "source": "https://en.wikipedia.org/wiki/Yule_Cat",
+    "id": "b1f7832c4f"
+   },
+   {
+    "value": 400,
+    "question": "Greenland’s Christmas kiviak is fermented seabirds stuffed inside the skin of this animal.",
+    "answer": "A seal",
+    "source": "https://en.wikipedia.org/wiki/Kiviak",
+    "id": "7f38ef479d"
+   },
+   {
+    "value": 400,
+    "question": "The first Gävle goat was built, and burned, in this year.",
+    "answer": "1966",
+    "source": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat",
+    "id": "d927e6ae52"
+   },
+   {
+    "value": 400,
+    "question": "In this Newfoundland custom, disguised neighbors knock and hosts guess who’s under the costume.",
+    "answer": "Mummering",
+    "source": "https://en.wikipedia.org/wiki/Mummering",
+    "id": "61ca3e2163"
+   },
+   {
+    "value": 400,
+    "question": "A traditional Polish Christmas Eve supper has this many meatless dishes.",
+    "answer": "12",
+    "source": "https://en.wikipedia.org/wiki/Wigilia",
+    "id": "b4bc5836fa"
+   },
+   {
+    "value": 400,
+    "question": "On Ireland’s “Women’s Christmas,” January 6, men traditionally take over this.",
+    "answer": "The housework",
+    "source": "https://www.ireland.ie/en/christmas/celebrating-christmas-in-ireland-7-irish-christmas-customs-to-know/",
+    "id": "6abf3c6499"
+   },
+   {
+    "value": 400,
+    "question": "Swedish TV has aired its Christmas Eve Donald Duck special every year since this year.",
+    "answer": "1960",
+    "source": "https://en.wikipedia.org/wiki/From_All_of_Us_to_All_of_You",
+    "id": "cdfb3335fc"
+   },
+   {
+    "value": 500,
+    "question": "Greek Christmas goblins get stuck counting the holes in this kitchen item.",
+    "answer": "A colander",
+    "source": "https://en.wikipedia.org/wiki/Kallikantzaros",
+    "id": "5119292d60"
+   },
+   {
+    "value": 500,
+    "question": "At noon every December 24, this former Finnish capital declares “Christmas Peace.”",
+    "answer": "Turku",
+    "source": "https://en.wikipedia.org/wiki/Christmas_Peace",
+    "id": "b7aa2ac8c1"
+   },
+   {
+    "value": 500,
+    "question": "Oaxaca’s official Night of the Radishes contest began in this year.",
+    "answer": "1897",
+    "source": "https://en.wikipedia.org/wiki/Night_of_the_Radishes",
+    "id": "2c87f0235e"
+   },
+   {
+    "value": 500,
+    "question": "The first Gävle goat stood this many meters tall.",
+    "answer": "13",
+    "source": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat",
+    "id": "7cd7336915"
+   },
+   {
+    "value": 500,
+    "question": "Berrien Springs, self-styled “Christmas pickle capital of the world,” is in this state.",
+    "answer": "Michigan",
+    "source": "https://en.wikipedia.org/wiki/Christmas_pickle",
+    "id": "a716f1402c"
+   },
+   {
+    "value": 500,
+    "question": "The Giant Lantern Festival is held in San Fernando, in this Philippine province.",
+    "answer": "Pampanga",
+    "source": "https://en.wikipedia.org/wiki/Giant_Lantern_Festival",
+    "id": "9e40237e30"
+   },
+   {
+    "value": 500,
+    "question": "Catalan kids start feeding the Caga Tió on this date.",
+    "answer": "December 8",
+    "source": "https://en.wikipedia.org/wiki/Caga_ti%C3%B3",
+    "id": "7ffd4b2da4"
+   },
+   {
+    "value": 500,
+    "question": "Krampusnacht, when Krampus roams the streets, falls on this date.",
+    "answer": "December 5",
+    "source": "https://en.wikipedia.org/wiki/Krampus",
+    "id": "0a5f77269b"
+   },
+   {
+    "value": 200,
+    "question": "In “The Twelve Days of Christmas,” what does my true love give to me on the tenth day?",
+    "answer": "Ten lords a-leaping",
+    "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)",
+    "id": "672fd43f1d"
+   }
+  ],
+  "note": "Least solid: the Norway brooms and Czech shoe-toss sources are travel blogs, and the brooms are mostly remembered folklore today."
+ },
+ {
+  "title": "Holiday Etymology",
+  "items": [
+   {
+    "value": 100,
+    "question": "The “X” in “Xmas” is really this Greek letter, the first of the Greek word for Christ.",
+    "answer": "Chi",
+    "source": "https://en.wiktionary.org/wiki/Xmas",
+    "id": "ab4fd10a15"
+   },
+   {
+    "value": 100,
+    "question": "“Christmas” began in Old English as “Christ’s” this church service.",
+    "answer": "Mass",
+    "source": "https://en.wiktionary.org/wiki/Christmas",
+    "id": "51e24ca9ff"
+   },
+   {
+    "value": 100,
+    "question": "“Holiday” began as two Old English words meaning this.",
+    "answer": "Holy day",
+    "source": "https://en.wiktionary.org/wiki/holiday",
+    "id": "9befbc02d3"
+   },
+   {
+    "value": 100,
+    "question": "The turkey is named for the guinea fowl, an African bird first imported to Europe through this country.",
+    "answer": "Turkey",
+    "source": "https://en.wiktionary.org/wiki/turkey",
+    "id": "fbaf0d13ef"
+   },
+   {
+    "value": 100,
+    "question": "The poinsettia is named for the first US minister to this country, where it grows wild.",
+    "answer": "Mexico",
+    "source": "https://en.wikipedia.org/wiki/Poinsettia",
+    "id": "50c4193de8"
+   },
+   {
+    "value": 100,
+    "question": "“Santa Claus” comes from Dutch “Sinterklaas,” meaning this saint.",
+    "answer": "Saint Nicholas",
+    "source": "https://en.wiktionary.org/wiki/Santa_Claus",
+    "id": "cb97aa8e75"
+   },
+   {
+    "value": 100,
+    "question": "“Grinch,” a word for a killjoy, comes from a 1957 book by this author.",
+    "answer": "Dr. Seuss",
+    "source": "https://en.wiktionary.org/wiki/grinch",
+    "id": "e8cc1fa5a7"
+   },
+   {
+    "value": 100,
+    "question": "This author’s 1843 novella gave English “scrooge,” a word for a miser.",
+    "answer": "Charles Dickens",
+    "source": "https://en.wiktionary.org/wiki/scrooge",
+    "id": "bea24019b4"
+   },
+   {
+    "value": 200,
+    "question": "“Noel” traces back to Latin “natalis,” meaning this.",
+    "answer": "Birth",
+    "source": "https://en.wiktionary.org/wiki/noel",
+    "id": "f99d0f5636"
+   },
+   {
+    "value": 200,
+    "question": "“Advent” comes from Latin “adventus,” meaning this.",
+    "answer": "Arrival",
+    "source": "https://en.wiktionary.org/wiki/advent",
+    "id": "532708acee"
+   },
+   {
+    "value": 200,
+    "question": "“Hanukkah” comes from a Hebrew word meaning this.",
+    "answer": "Dedication",
+    "source": "https://en.wiktionary.org/wiki/Hanukkah",
+    "id": "5e5ff0e84a"
+   },
+   {
+    "value": 200,
+    "question": "In “Yuletide,” the “tide” means this.",
+    "answer": "Time (season)",
+    "source": "https://en.wiktionary.org/wiki/Yuletide",
+    "id": "7d129693ea"
+   },
+   {
+    "value": 200,
+    "question": "“Cookie” comes from Dutch “koekje,” a little one of these.",
+    "answer": "Cake",
+    "source": "https://en.wiktionary.org/wiki/cookie",
+    "id": "cb3476da7b"
+   },
+   {
+    "value": 200,
+    "question": "“Kris Kringle” is a mangled form of German “Christkindl,” meaning this.",
+    "answer": "Christ Child",
+    "source": "https://en.wiktionary.org/wiki/Kris_Kringle",
+    "id": "8b67f698c2"
+   },
+   {
+    "value": 200,
+    "question": "“Tinsel” traces to Old French “estincelle,” meaning this.",
+    "answer": "Spark",
+    "source": "https://en.wiktionary.org/wiki/tinsel",
+    "id": "4349919304"
+   },
+   {
+    "value": 200,
+    "question": "The name of this town where Jesus was born means “house of bread” in Hebrew.",
+    "answer": "Bethlehem",
+    "source": "https://en.wiktionary.org/wiki/Bethlehem",
+    "id": "190c1771cc"
+   },
+   {
+    "value": 300,
+    "question": "“Carol” first meant one of these, done in a ring while singing.",
+    "answer": "Dance",
+    "source": "https://en.wiktionary.org/wiki/carol",
+    "id": "dcc2e521a8"
+   },
+   {
+    "value": 300,
+    "question": "The toast “wassail” comes from Old Norse words meaning this.",
+    "answer": "Be healthy",
+    "source": "https://en.wiktionary.org/wiki/wassail",
+    "id": "159c3f9446"
+   },
+   {
+    "value": 300,
+    "question": "“Gingerbread” was never bread: it comes from Old French “gingembras,” preserved this.",
+    "answer": "Ginger",
+    "source": "https://en.wiktionary.org/wiki/gingerbread",
+    "id": "719cc31b66"
+   },
+   {
+    "value": 300,
+    "question": "“Wreath” shares its root with this verb meaning to twist and squirm.",
+    "answer": "Writhe",
+    "source": "https://en.wiktionary.org/wiki/wreath",
+    "id": "8a9c1b4dec"
+   },
+   {
+    "value": 300,
+    "question": "In German mulled wine, “Glühwein,” the “Glüh” means this.",
+    "answer": "Glow",
+    "source": "https://en.wikipedia.org/wiki/Gl%C3%BChwein",
+    "id": "7e4c798bbf"
+   },
+   {
+    "value": 300,
+    "question": "The poinsettia’s Spanish name, “nochebuena” (“good night”), is also Spanish for this night.",
+    "answer": "Christmas Eve",
+    "source": "https://en.wikipedia.org/wiki/Nochebuena",
+    "id": "ca77568e4a"
+   },
+   {
+    "value": 300,
+    "question": "“Kwanzaa” was coined from a Swahili phrase meaning this.",
+    "answer": "First fruits",
+    "source": "https://en.wiktionary.org/wiki/Kwanzaa",
+    "id": "fcb4570b41"
+   },
+   {
+    "value": 300,
+    "question": "“Epiphany” comes from Greek “epiphaneia,” meaning this.",
+    "answer": "Manifestation (appearance)",
+    "source": "https://en.wiktionary.org/wiki/epiphany",
+    "id": "895da5e50d"
+   },
+   {
+    "value": 400,
+    "question": "“Piñata” is borrowed from Italian “pignatta,” a kind of this.",
+    "answer": "Clay pot",
+    "source": "https://en.wiktionary.org/wiki/pi%C3%B1ata",
+    "id": "84c658cb3f"
+   },
+   {
+    "value": 400,
+    "question": "“Dreidel” probably comes from Yiddish “dreyen,” meaning this.",
+    "answer": "To turn (spin)",
+    "source": "https://en.wiktionary.org/wiki/dreidel",
+    "id": "8e198efadb"
+   },
+   {
+    "value": 400,
+    "question": "The “deer” in “reindeer” comes from Old Norse “dýr,” meaning this.",
+    "answer": "Animal",
+    "source": "https://en.wiktionary.org/wiki/reindeer",
+    "id": "6554b88871"
+   },
+   {
+    "value": 400,
+    "question": "One leading theory says Boxing Day’s “Christmas boxes” held these, for service workers.",
+    "answer": "Tips (gifts of money)",
+    "source": "https://en.wikipedia.org/wiki/Boxing_Day",
+    "id": "ac9d629771"
+   },
+   {
+    "value": 400,
+    "question": "The “frank” in “frankincense” likely meant this kind of incense.",
+    "answer": "High-quality (pure)",
+    "source": "https://en.wikipedia.org/wiki/Frankincense",
+    "id": "618ed9a2c5"
+   },
+   {
+    "value": 400,
+    "question": "“Myrrh” is related to Arabic “murr,” which means this taste.",
+    "answer": "Bitter",
+    "source": "https://en.wiktionary.org/wiki/myrrh",
+    "id": "0a3f825d79"
+   },
+   {
+    "value": 400,
+    "question": "The “-toe” in “mistletoe” comes from Old English “tān,” meaning this.",
+    "answer": "Twig",
+    "source": "https://en.wiktionary.org/wiki/mistletoe",
+    "id": "561358c2e5"
+   },
+   {
+    "value": 400,
+    "question": "The “Eve” in “Christmas Eve” is short for this word.",
+    "answer": "Even (evening)",
+    "source": "https://en.wiktionary.org/wiki/eve",
+    "id": "310f4099f7"
+   },
+   {
+    "value": 500,
+    "question": "Christmas “pudding” comes from Old French “boudin,” which meant this.",
+    "answer": "Sausage",
+    "source": "https://en.wiktionary.org/wiki/pudding",
+    "id": "9fd52fc3fa"
+   },
+   {
+    "value": 500,
+    "question": "“Cranberry” comes from Low German for this bird’s berry.",
+    "answer": "Crane",
+    "source": "https://en.wiktionary.org/wiki/cranberry",
+    "id": "bd69671bc3"
+   },
+   {
+    "value": 500,
+    "question": "The tangerine in your stocking is named for this Moroccan port.",
+    "answer": "Tangier",
+    "source": "https://en.wiktionary.org/wiki/tangerine",
+    "id": "fce70b1594"
+   },
+   {
+    "value": 500,
+    "question": "German “Stollen” comes from Old High German “stollo,” meaning this.",
+    "answer": "Post (support)",
+    "source": "https://en.wiktionary.org/wiki/Stollen",
+    "id": "503b23d303"
+   },
+   {
+    "value": 500,
+    "question": "“Ornament” comes from Latin “ornare,” meaning this.",
+    "answer": "To adorn",
+    "source": "https://en.wiktionary.org/wiki/ornament",
+    "id": "9d12ec0709"
+   },
+   {
+    "value": 500,
+    "question": "In Old English, “merry” meant this, not “jolly.”",
+    "answer": "Pleasing (agreeable)",
+    "source": "https://en.wiktionary.org/wiki/merry",
+    "id": "b578c8fa09"
+   },
+   {
+    "value": 500,
+    "question": "“Sleigh” came into English from this language’s “slee.”",
+    "answer": "Dutch",
+    "source": "https://en.wiktionary.org/wiki/sleigh",
+    "id": "f2ba06bfe8"
+   },
+   {
+    "value": 500,
+    "question": "“Manger” comes from Old French “mangier,” meaning this.",
+    "answer": "To eat",
+    "source": "https://en.wiktionary.org/wiki/manger",
+    "id": "1cb5c56ca5"
+   },
+   {
+    "value": 100,
+    "question": "The name of Santa's reindeer Blitzen comes from the German word Blitz. What does it mean?",
+    "answer": "Lightning",
+    "source": "https://en.wiktionary.org/wiki/Blitz",
+    "id": "15f6c29eaa"
+   },
+   {
+    "value": 200,
+    "question": "Santa's reindeer Donner takes its name from the German word for what?",
+    "answer": "Thunder",
+    "source": "https://en.wiktionary.org/wiki/Donner",
+    "id": "641e337196"
+   },
+   {
+    "value": 200,
+    "question": "Before it was a reindeer's name, “vixen” meant a female of which animal?",
+    "answer": "A fox",
+    "source": "https://en.wiktionary.org/wiki/vixen",
+    "id": "824fb7f8f4"
+   },
+   {
+    "value": 300,
+    "question": "“Reindeer” comes from Old Norse hreindýri. The dýr half meant what?",
+    "answer": "Animal (hreinn + dýr = reindeer-animal)",
+    "source": "https://en.wiktionary.org/wiki/reindeer",
+    "id": "4365ad7c86"
+   },
+   {
+    "value": 300,
+    "question": "Which 1823 poem first named eight of Santa's reindeer?",
+    "answer": "“A Visit from St. Nicholas” (“’Twas the Night Before Christmas”)",
+    "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer",
+    "id": "09f2bd66ac"
+   },
+   {
+    "value": 400,
+    "question": "Rudolph was created in 1939 as a giveaway booklet for which department store chain?",
+    "answer": "Montgomery Ward",
+    "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer",
+    "id": "078a34b08c"
+   },
+   {
+    "value": 500,
+    "question": "In the 1823 poem, Donner and Blitzen had Dutch names meaning thunder and lightning. What were they?",
+    "answer": "Dunder and Blixem",
+    "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer",
+    "id": "e2ebaa22c4"
+   },
+   {
+    "value": 500,
+    "question": "A 1902 Santa book by the author of The Wizard of Oz named ten reindeer, including Flossie and this rhyming partner.",
+    "answer": "Glossie (L. Frank Baum)",
+    "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer",
+    "id": "efbaa3e291"
+   }
+  ],
+  "note": "Least solid: piñata’s Italian route and dreidel’s origin are each marked “probably” by the source; accept close answers on pudding and Boxing Day."
+ },
+ {
+  "title": "The Grinch",
+  "items": [
+   {
+    "value": 100,
+    "question": "Let’s say the Grinch was interested in a girl Grinch. They go to coffee on one date, and afterwards he’s trying to decide if he wants to write a love letter. Should he?",
+    "answer": "",
+    "fill": true,
+    "id": "9e3e6312f4"
+   },
+   {
+    "value": 100,
+    "question": "What is the name of the Grinch’s loyal dog?",
+    "answer": "Max",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "3ed686027f"
+   },
+   {
+    "value": 100,
+    "question": "Which comedian played the Grinch in the 2000 live-action film?",
+    "answer": "Jim Carrey",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "5170bf6320"
+   },
+   {
+    "value": 100,
+    "question": "The Whos live in this town.",
+    "answer": "Whoville",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "c315e0301b"
+   },
+   {
+    "value": 100,
+    "question": "The Grinch lives on top of this mountain, where he plans to dump the stolen presents.",
+    "answer": "Mount Crumpit",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "17276b5399"
+   },
+   {
+    "value": 100,
+    "question": "“Dr. Seuss” was a pen name; his real surname was this.",
+    "answer": "Geisel",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "52f1ec95fd"
+   },
+   {
+    "value": 100,
+    "question": "This British actor voiced the Grinch in the 2018 animated film.",
+    "answer": "Benedict Cumberbatch",
+    "source": "https://en.wikipedia.org/wiki/The_Grinch_(film",
+    "note": ">",
+    "id": "f9acc91fce"
+   },
+   {
+    "value": 100,
+    "question": "This little Who girl catches the Grinch taking her family’s tree.",
+    "answer": "Cindy Lou Who",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "b545e61c83"
+   },
+   {
+    "value": 100,
+    "question": "At the end, the Grinch’s heart grows this many sizes.",
+    "answer": "Three",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "f243e3b096"
+   },
+   {
+    "value": 200,
+    "question": "This Looney Tunes legend directed the 1966 TV special.",
+    "answer": "Chuck Jones",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!_(TV_special",
+    "note": ">",
+    "id": "5cb41eeb4a"
+   },
+   {
+    "value": 200,
+    "question": "Famous as Frankenstein’s monster, he narrated the 1966 special and voiced the Grinch.",
+    "answer": "Boris Karloff",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!_(TV_special",
+    "note": ">",
+    "id": "bc93481282"
+   },
+   {
+    "value": 200,
+    "question": "TV’s former Opie Taylor directed the 2000 live-action Grinch.",
+    "answer": "Ron Howard",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "0b706dfa19"
+   },
+   {
+    "value": 200,
+    "question": "The studio behind the 2018 Grinch is best known for these yellow, goggled sidekicks.",
+    "answer": "Minions",
+    "source": "https://en.wikipedia.org/wiki/The_Grinch_(film",
+    "note": ">",
+    "id": "9fbb3a42af"
+   },
+   {
+    "value": 200,
+    "question": "At the Whos’ feast, the Grinch carves this meat.",
+    "answer": "Roast beast",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "a172a0eac2"
+   },
+   {
+    "value": 200,
+    "question": "In the 1957 book the Grinch isn’t green: he’s black and white with this accent color.",
+    "answer": "Red",
+    "source": "https://parade.com/entertainment/was-the-grinch-always-green",
+    "id": "267144566b"
+   },
+   {
+    "value": 200,
+    "question": "Taylor Momsen, Cindy Lou Who in 2000, grew up to front this rock band.",
+    "answer": "The Pretty Reckless",
+    "source": "https://en.wikipedia.org/wiki/Taylor_Momsen",
+    "id": "57d7d5091b"
+   },
+   {
+    "value": 200,
+    "question": "This Welsh-born Oscar winner narrated the 2000 film.",
+    "answer": "Anthony Hopkins",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "9dff828df5"
+   },
+   {
+    "value": 300,
+    "question": "The uncredited singer of the Grinch’s theme was also the longtime voice of this Frosted Flakes mascot.",
+    "answer": "Tony the Tiger",
+    "source": "https://en.wikipedia.org/wiki/Thurl_Ravenscroft",
+    "id": "ba312add85"
+   },
+   {
+    "value": 300,
+    "question": "The 1966 special first aired on December 18, 1966, on this network.",
+    "answer": "CBS",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!_(TV_special",
+    "note": ">",
+    "id": "0b8e25e119"
+   },
+   {
+    "value": 300,
+    "question": "This “Happy” singer narrated the 2018 Grinch.",
+    "answer": "Pharrell Williams",
+    "source": "https://en.wikipedia.org/wiki/The_Grinch_(film",
+    "note": ">",
+    "id": "f700971762"
+   },
+   {
+    "value": 300,
+    "question": "The 2000 film won an Oscar in this category for Rick Baker’s work.",
+    "answer": "Best Makeup",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "80aa5fa4c2"
+   },
+   {
+    "value": 300,
+    "question": "Though British, Cumberbatch voiced the Grinch in this accent.",
+    "answer": "American",
+    "source": "https://en.wikipedia.org/wiki/The_Grinch_(film",
+    "note": ">",
+    "id": "ce3127fd5b"
+   },
+   {
+    "value": 300,
+    "question": "To pull his sleigh, the Grinch disguises Max as this animal.",
+    "answer": "A reindeer",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "7bc108bc6e"
+   },
+   {
+    "value": 300,
+    "question": "The 2000 film’s Whoville was built on this studio’s backlot, behind the Bates Motel set.",
+    "answer": "Universal",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "eac2b6c40d"
+   },
+   {
+    "value": 300,
+    "question": "Thurl Ravenscroft sang “You’re a Mean One, Mr. Grinch,” but this man wrote its words.",
+    "answer": "Dr. Seuss",
+    "source": "https://en.wikipedia.org/wiki/You%27re_a_Mean_One,_Mr._Grinch",
+    "id": "bc0e8d3920"
+   },
+   {
+    "value": 400,
+    "question": "This composer wrote the music for “You’re a Mean One, Mr. Grinch.”",
+    "answer": "Albert Hague",
+    "source": "https://en.wikipedia.org/wiki/You%27re_a_Mean_One,_Mr._Grinch",
+    "id": "2704642230"
+   },
+   {
+    "value": 400,
+    "question": "Jim Carrey’s first day in the Grinch makeup took about this many hours.",
+    "answer": "About 8",
+    "source": "https://www.joblo.com/jim-carrey-grinch-makeup-torture/",
+    "id": "86637fe596"
+   },
+   {
+    "value": 400,
+    "question": "Carrey spent this many days in the Grinch makeup over the shoot.",
+    "answer": "92",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "1cced8e2b7"
+   },
+   {
+    "value": 400,
+    "question": "To help Carrey survive the makeup, the producer hired a torture-resistance trainer who founded this Navy unit.",
+    "answer": "SEAL Team Six",
+    "source": "https://fortune.com/2025/12/16/jim-carrey-quit-how-grinch-stole-christmas-20-million-paycheck-founder-seal-team-six-richard-marcinko/",
+    "id": "e2ee9504cb"
+   },
+   {
+    "value": 400,
+    "question": "The Grinch says he’s put up with Christmas for this many years, Seuss’s age when he wrote it.",
+    "answer": "53",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "a1a5382996"
+   },
+   {
+    "value": 400,
+    "question": "Karloff won a 1968 Grammy for the Grinch in this category.",
+    "answer": "Best Recording for Children",
+    "source": "https://www.grammy.com/artists/boris-karloff/3692/",
+    "id": "8846bb5881"
+   },
+   {
+    "value": 400,
+    "question": "Faith Hill sang this song over the 2000 film’s credits.",
+    "answer": "“Where Are You Christmas?”",
+    "source": "https://en.wikipedia.org/wiki/Where_Are_You_Christmas%3F",
+    "id": "69e07118e1"
+   },
+   {
+    "value": 400,
+    "question": "Max in the 1966 special was based on Chuck Jones’s childhood dog of this breed.",
+    "answer": "Fox terrier",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!_(TV_special",
+    "note": ">",
+    "id": "c9521381a3"
+   },
+   {
+    "value": 500,
+    "question": "The Grinch first appeared in a 1955 Redbook poem with this title.",
+    "answer": "“The Hoobub and the Grinch”",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "4a5392f8ee"
+   },
+   {
+    "value": 500,
+    "question": "This legendary voice actress (also Rocky the squirrel) voiced Cindy Lou Who in 1966.",
+    "answer": "June Foray",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!_(TV_special",
+    "note": ">",
+    "id": "7f7c318523"
+   },
+   {
+    "value": 500,
+    "question": "This uncredited actor voiced Max in the 1966 special.",
+    "answer": "Dallas McKennon",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!_(TV_special",
+    "note": ">",
+    "id": "5817c5e6e7"
+   },
+   {
+    "value": 500,
+    "question": "Seuss’s widow reportedly wanted this actor, not Carrey, as the Grinch.",
+    "answer": "Jack Nicholson",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "9cde619383"
+   },
+   {
+    "value": 500,
+    "question": "Carrey’s 2000 Grinch suit was made of this animal’s hair, dyed green.",
+    "answer": "Yak",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "23796aae4f"
+   },
+   {
+    "value": 500,
+    "question": "He played the 8-year-old Grinch in 2000, his final film before his 2002 death.",
+    "answer": "Josh Ryan Evans",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "573566de45"
+   },
+   {
+    "value": 500,
+    "question": "Seuss reportedly had this one-word vanity license plate.",
+    "answer": "GRINCH",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas!",
+    "id": "df0e749917"
+   },
+   {
+    "value": 500,
+    "question": "Max in the 2000 film was mainly played by a rescue dog with this name, adopted by Ron Howard.",
+    "answer": "Kelley",
+    "source": "https://en.wikipedia.org/wiki/How_the_Grinch_Stole_Christmas_(2000_film",
+    "note": ">",
+    "id": "38f754d790"
+   }
+  ],
+  "note": "Least solid: the Nicholson casting story and the GRINCH license plate both rest on a single “reportedly”; makeup-day hours vary by source (8 to 8.5)."
+ },
+ {
+  "title": "Christmas Capitalism",
+  "items": [
+   {
+    "value": 100,
+    "question": "In Japan, millions of families order a Christmas party barrel from this fast-food chain.",
+    "answer": "KFC",
+    "source": "https://www.cnn.com/travel/article/kfc-christmas-tradition-japan/",
+    "id": "56f96ef987"
+   },
+   {
+    "value": 100,
+    "question": "In Coca-Cola’s 1993 “Northern Lights” ad, these animals watch the aurora and sip a Coke.",
+    "answer": "Polar bears",
+    "source": "https://www.worldofcoca-cola.com/explore-inside/explore-coca-cola-polar-bear",
+    "id": "cd86b16b85"
+   },
+   {
+    "value": 100,
+    "question": "Created in 1939 as a department-store giveaway, this reindeer is now the most famous on Santa’s team.",
+    "answer": "Rudolph",
+    "source": "https://www.si.edu/collections/snapshot/rudolph-red-nosed-reindeer",
+    "id": "ad21b6807b"
+   },
+   {
+    "value": 100,
+    "question": "This 2005 book comes with a scout elf who supposedly reports to Santa each night.",
+    "answer": "The Elf on the Shelf",
+    "source": "https://en.wikipedia.org/wiki/The_Elf_on_the_Shelf",
+    "id": "b9c1ced13d"
+   },
+   {
+    "value": 100,
+    "question": "In 1996, shoppers brawled over this giggling Sesame Street plush.",
+    "answer": "Tickle Me Elmo",
+    "source": "https://en.wikipedia.org/wiki/Tickle_Me_Elmo",
+    "id": "022dfc0973"
+   },
+   {
+    "value": 100,
+    "question": "This coffee chain’s red holiday cups spark an annual “war on Christmas” fight.",
+    "answer": "Starbucks",
+    "source": "https://www.nbcnews.com/business/business-news/starbucks-waging-war-christmas-red-cup-stirs-controversy-n460721",
+    "id": "1c61ddc929"
+   },
+   {
+    "value": 100,
+    "question": "Since 2009, this cable channel’s “Countdown to Christmas” has churned out holiday romances.",
+    "answer": "Hallmark Channel",
+    "source": "https://www.adweek.com/convergent-tv/how-hallmark-channel-made-christmas-the-most-lucrative-time-of-the-year/",
+    "id": "1c385e9bf6"
+   },
+   {
+    "value": 100,
+    "question": "Retailers coined this name in 2005 for the online-shopping Monday after Thanksgiving.",
+    "answer": "Cyber Monday",
+    "source": "https://en.wikipedia.org/wiki/Cyber_Monday",
+    "id": "d1643d7e9e"
+   },
+   {
+    "value": 200,
+    "question": "Starting in 1931, Haddon Sundblom’s ads for this soft drink popularized the red-and-white Santa we know.",
+    "answer": "Coca-Cola",
+    "source": "https://en.wikipedia.org/wiki/Haddon_Sundblom",
+    "id": "c36aff9574"
+   },
+   {
+    "value": 200,
+    "question": "Guinness lists this 1942 Bing Crosby record as the best-selling single of all time.",
+    "answer": "“White Christmas”",
+    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_singles",
+    "id": "28637bd072"
+   },
+   {
+    "value": 200,
+    "question": "Tiger Electronics’ chattering 1998 must-have toy sold out nationwide.",
+    "answer": "Furby",
+    "source": "https://www.aol.com/articles/furby-sold-every-store-america-150234560.html",
+    "id": "a7b679b399"
+   },
+   {
+    "value": 200,
+    "question": "This store’s parade began in 1924 and ends with Santa arriving at its Herald Square flagship.",
+    "answer": "Macy’s",
+    "source": "https://en.wikipedia.org/wiki/Macy%27s_Thanksgiving_Day_Parade",
+    "id": "062dea13d1"
+   },
+   {
+    "value": 200,
+    "question": "National Retail Federation surveys say this plastic present tops Americans’ wish lists.",
+    "answer": "Gift cards",
+    "source": "https://www.aol.com/articles/holiday-shopping-2026-gifts-top-232300000.html",
+    "id": "50dc6d5d9c"
+   },
+   {
+    "value": 200,
+    "question": "This British department store’s yearly Christmas ad is treated as a national event.",
+    "answer": "John Lewis",
+    "source": "https://en.wikipedia.org/wiki/John_Lewis_Christmas_advert",
+    "id": "9b51082be0"
+   },
+   {
+    "value": 200,
+    "question": "Coca-Cola’s “Holidays Are Coming” ad features convoys of these glowing vehicles.",
+    "answer": "Trucks",
+    "source": "https://www.zappi.io/web/blog/coca-cola-christmas-ads",
+    "id": "1e556371f1"
+   },
+   {
+    "value": 200,
+    "question": "In 1983, shoppers rioted over Coleco’s “adoptable” dolls with this vegetable-y name.",
+    "answer": "Cabbage Patch Kids",
+    "source": "https://en.wikipedia.org/wiki/Cabbage_Patch_riots",
+    "id": "637a750615"
+   },
+   {
+    "value": 300,
+    "question": "“Black Friday” began as slang used by police in this city.",
+    "answer": "Philadelphia",
+    "source": "https://www.history.com/articles/black-friday-thanksgiving-origins-history",
+    "id": "2e8af07069"
+   },
+   {
+    "value": 300,
+    "question": "In 1939 FDR moved Thanksgiving a week earlier to stretch the shopping season; critics called it this.",
+    "answer": "Franksgiving",
+    "source": "https://en.wikipedia.org/wiki/Franksgiving",
+    "id": "e575c094ca"
+   },
+   {
+    "value": 300,
+    "question": "In December 2019, 25 years after release, this Mariah Carey song first hit No. 1.",
+    "answer": "“All I Want for Christmas Is You”",
+    "source": "https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number_ones_of_2019",
+    "id": "f91d0768a7"
+   },
+   {
+    "value": 300,
+    "question": "A Georgia candy maker’s priest brother-in-law invented a machine to mass-produce this striped treat.",
+    "answer": "Candy canes",
+    "source": "https://en.wikipedia.org/wiki/Bobs_Candies",
+    "id": "f512fe5e60"
+   },
+   {
+    "value": 300,
+    "question": "A 1955 ad for this store’s Santa hotline sent kids’ calls to an air-defense colonel, starting NORAD’s Santa tracking.",
+    "answer": "Sears",
+    "source": "https://www.militarytimes.com/news/your-military/2020/12/24/is-this-santa-claus-a-misprinted-ad-and-a-good-hearted-colonel-sparked-norads-christmas-tradition/",
+    "id": "dc1743f20c"
+   },
+   {
+    "value": 300,
+    "question": "In 1999 this spy agency reportedly banned Furbys from its headquarters.",
+    "answer": "NSA",
+    "source": "https://en.wikipedia.org/wiki/Furby",
+    "id": "fba5421408"
+   },
+   {
+    "value": 300,
+    "question": "Shop.org, which helped coin “Cyber Monday,” was part of this retail trade group.",
+    "answer": "National Retail Federation",
+    "source": "https://en.wikipedia.org/wiki/Cyber_Monday",
+    "id": "6ce3a09d7c"
+   },
+   {
+    "value": 300,
+    "question": "Hallmark’s “Countdown to Christmas” launched in 2009 with this many original movies.",
+    "answer": "Four",
+    "source": "https://parade.com/tv/hallmark-countdown-to-christmas-first-movies",
+    "id": "43d5305de5"
+   },
+   {
+    "value": 400,
+    "question": "Coca-Cola’s first polar bear appeared in a 1922 print ad in this country.",
+    "answer": "France",
+    "source": "https://en.wikipedia.org/wiki/Coca-Cola_polar_bears",
+    "id": "2f4034820a"
+   },
+   {
+    "value": 400,
+    "question": "This Montgomery Ward copywriter created Rudolph in 1939 as work-for-hire, with no royalties.",
+    "answer": "Robert L. May",
+    "source": "https://www.snopes.com/fact-check/rudolph-red-nosed-reindeer/",
+    "id": "a08ca66aeb"
+   },
+   {
+    "value": 400,
+    "question": "Decades before Coke, this Harper’s Weekly cartoonist drew Santa and helped put him in red.",
+    "answer": "Thomas Nast",
+    "source": "https://en.wikipedia.org/wiki/Santa_suit",
+    "id": "2bb9e1835b"
+   },
+   {
+    "value": 400,
+    "question": "This colonel took the kids’ Santa calls in 1955 and had airmen answer them.",
+    "answer": "Harry Shoup",
+    "source": "https://en.wikipedia.org/wiki/NORAD_Tracks_Santa",
+    "id": "364ba6f0ef"
+   },
+   {
+    "value": 400,
+    "question": "November 1939 had this many Thursdays, so retailers lobbied for an earlier Thanksgiving.",
+    "answer": "Five",
+    "source": "https://en.wikipedia.org/wiki/Franksgiving",
+    "id": "a63df5b930"
+   },
+   {
+    "value": 400,
+    "question": "Before Macy’s, this Philadelphia store started a Thanksgiving parade in 1920.",
+    "answer": "Gimbels",
+    "source": "https://en.wikipedia.org/wiki/Macy%27s_Thanksgiving_Day_Parade",
+    "id": "21483d8f71"
+   },
+   {
+    "value": 400,
+    "question": "He ran the first KFC in Japan and pushed the “Kentucky for Christmas” barrel.",
+    "answer": "Takeshi Okawara",
+    "source": "https://en.wikipedia.org/wiki/KFC_in_Japan",
+    "id": "ed9e29ca42"
+   },
+   {
+    "value": 400,
+    "question": "In 2004 a leg-lamp maker bought this Cleveland house on eBay and made it a museum.",
+    "answer": "The “A Christmas Story” house",
+    "source": "https://en.m.wikipedia.org/wiki/A_Christmas_Story_House",
+    "id": "a08c8ca80b"
+   },
+   {
+    "value": 500,
+    "question": "In 1961 Philadelphia boosters tried, and failed, to rebrand Black Friday as this.",
+    "answer": "Big Friday",
+    "source": "https://whyy.org/articles/the-marathon-known-as-black-friday-actually-has-its-roots-in-philadelphia/",
+    "id": "3c7d3afc7c"
+   },
+   {
+    "value": 500,
+    "question": "Before “Cyber Monday,” the NRF rejected “Blue Monday” and this name, tainted by the 1987 crash.",
+    "answer": "Black Monday",
+    "source": "https://en.wikipedia.org/wiki/Cyber_Monday",
+    "id": "4f1c5062e0"
+   },
+   {
+    "value": 500,
+    "question": "At a 1996 radio charity auction, one Tickle Me Elmo sold for about this much.",
+    "answer": "$18,500",
+    "source": "https://en.wikipedia.org/wiki/Tickle_Me_Elmo",
+    "id": "a0093ecf65"
+   },
+   {
+    "value": 500,
+    "question": "Bobs Candies, home of the candy-cane machine, was founded in this Georgia city.",
+    "answer": "Albany",
+    "source": "https://en.wikipedia.org/wiki/Bobs_Candies",
+    "id": "212b8f1c59"
+   },
+   {
+    "value": 500,
+    "question": "“Jingle Bells” was published in 1857 by this composer.",
+    "answer": "James Lord Pierpont",
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells",
+    "id": "758edf9ca2"
+   },
+   {
+    "value": 500,
+    "question": "John Lewis aired its first Christmas ad, “Shadows,” in this year.",
+    "answer": "2007",
+    "source": "https://en.wikipedia.org/wiki/John_Lewis_Christmas_advert",
+    "id": "4e2e4dbac4"
+   },
+   {
+    "value": 500,
+    "question": "In 2025 the NRF forecast US holiday sales would top this round figure for the first time.",
+    "answer": "$1 trillion",
+    "source": "https://www.axios.com/2025/11/06/holiday-sales-2025-nrf-forecast-trillion-dollar",
+    "id": "f3f08353ba"
+   },
+   {
+    "value": 500,
+    "question": "In the Elf on the Shelf origin story, this elf visited the authors’ family starting in 1974.",
+    "answer": "Fisbee",
+    "source": "https://en.wikipedia.org/wiki/The_Elf_on_the_Shelf",
+    "id": "841a63d8b0"
+   }
+  ],
+  "note": "Least solid: whether the 1955 Sears number was a misprint is disputed (the question avoids saying so); the Elmo auction price and Hallmark’s “four movies” each rest on one source."
+ },
+ {
+  "title": "Caroling",
+  "items": [
+   {
+    "value": 100,
+    "question": "In 1965 this became the first song played in space, on harmonica and bells aboard Gemini 6.",
+    "answer": "“Jingle Bells”",
+    "source": "https://www.guinnessworldrecords.com/world-records/105444-first-song-played-in-space",
+    "id": "01e65bbf31"
+   },
+   {
+    "value": 100,
+    "question": "Guinness lists this Bing Crosby song as the best-selling single of all time.",
+    "answer": "“White Christmas”",
+    "source": "https://www.mentalfloss.com/holidays/christmas/bestselling-christmas-song-released-in-summer",
+    "note": "also in Capitalism; use once",
+    "id": "9faaddc316"
+   },
+   {
+    "value": 100,
+    "question": "Gene Autry’s 1949 recording about this reindeer hit No. 1.",
+    "answer": "Rudolph",
+    "source": "https://en.wikipedia.org/wiki/Rudolph,_the_Red-Nosed_Reindeer_(song",
+    "note": ">",
+    "id": "738dc4e26a"
+   },
+   {
+    "value": 100,
+    "question": "Mariah Carey’s “All I Want for Christmas Is You” first hit No. 1 on the Hot 100 in this year.",
+    "answer": "2019",
+    "source": "https://www.npr.org/2019/12/16/788491272/after-25-years-mariah-careys-all-i-want-for-christmas-is-you-is-no-1-at-last",
+    "note": "also in Capitalism; use once",
+    "id": "46c14bb577"
+   },
+   {
+    "value": 100,
+    "question": "This Puerto Rican singer-guitarist wrote and recorded “Feliz Navidad” in 1970.",
+    "answer": "José Feliciano",
+    "source": "https://en.wikipedia.org/wiki/Feliz_Navidad_(song",
+    "note": ">",
+    "id": "d16c1b8cc6"
+   },
+   {
+    "value": 100,
+    "question": "“Mele Kalikimaka” is Hawaiian for this greeting.",
+    "answer": "Merry Christmas",
+    "source": "https://en.wikipedia.org/wiki/Mele_Kalikimaka",
+    "id": "471f98509d"
+   },
+   {
+    "value": 100,
+    "question": "“Silent Night” was first performed in 1818 in this country.",
+    "answer": "Austria",
+    "source": "https://en.wikipedia.org/wiki/Silent_Night",
+    "id": "bf10ee78c8"
+   },
+   {
+    "value": 100,
+    "question": "This actress and singer first recorded the flirty “Santa Baby” in 1953.",
+    "answer": "Eartha Kitt",
+    "source": "https://en.wikipedia.org/wiki/Santa_Baby",
+    "id": "6635925620"
+   },
+   {
+    "value": 200,
+    "question": "This young priest wrote the words to “Silent Night.”",
+    "answer": "Joseph Mohr",
+    "source": "https://en.wikipedia.org/wiki/Silent_Night",
+    "id": "34b1631981"
+   },
+   {
+    "value": 200,
+    "question": "“Jingle Bells” was first published in 1857 under this title.",
+    "answer": "“The One Horse Open Sleigh”",
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bells",
+    "id": "739f9276d7"
+   },
+   {
+    "value": 200,
+    "question": "Counting every repeat, “The Twelve Days of Christmas” gifts add up to this many.",
+    "answer": "364",
+    "source": "https://www.thetelegraph.com/news/article/christmas-price-index-2025-21221391.php",
+    "id": "818ab3a776"
+   },
+   {
+    "value": 200,
+    "question": "Soldiers sang “Silent Night” across No Man’s Land during the Christmas Truce of this year.",
+    "answer": "1914",
+    "source": "https://blog.nationalmuseum.ch/en/2018/12/silent-night-the-story-of-a-christmas-carol/",
+    "id": "4976f535b2"
+   },
+   {
+    "value": 200,
+    "question": "The real “Good King” Wenceslas was a duke of Bohemia, now part of this country.",
+    "answer": "Czech Republic",
+    "source": "https://en.wikipedia.org/wiki/Wenceslaus_I,_Duke_of_Bohemia",
+    "id": "187377a8c2"
+   },
+   {
+    "value": 200,
+    "question": "The melody of “Deck the Halls” comes from this country.",
+    "answer": "Wales",
+    "source": "https://en.wikipedia.org/wiki/Deck_the_Halls",
+    "id": "eb612856bb"
+   },
+   {
+    "value": 200,
+    "question": "Brenda Lee was this young when she recorded “Rockin’ Around the Christmas Tree” in 1958.",
+    "answer": "13",
+    "source": "https://en.wikipedia.org/wiki/Rockin'_Around_the_Christmas_Tree",
+    "id": "35a5140d50"
+   },
+   {
+    "value": 200,
+    "question": "Band Aid’s 1984 “Do They Know It’s Christmas?” raised money for famine relief in this country.",
+    "answer": "Ethiopia",
+    "source": "https://en.wikipedia.org/wiki/Do_They_Know_It's_Christmas",
+    "id": "75d26eb273"
+   },
+   {
+    "value": 300,
+    "question": "This village schoolteacher composed the melody of “Silent Night.”",
+    "answer": "Franz Xaver Gruber",
+    "source": "https://en.wikipedia.org/wiki/Franz_Xaver_Gruber",
+    "id": "96be73a21e"
+   },
+   {
+    "value": 300,
+    "question": "“Silent Night” premiered on this instrument, supposedly because the church organ was broken (legend).",
+    "answer": "Guitar",
+    "source": "https://www.stille-nacht-museum.at/en/silent-nightholy-night/",
+    "id": "8673554468"
+   },
+   {
+    "value": 300,
+    "question": "This rockabilly singer first recorded “Jingle Bell Rock” in 1957.",
+    "answer": "Bobby Helms",
+    "source": "https://en.wikipedia.org/wiki/Jingle_Bell_Rock",
+    "id": "556e90bb1d"
+   },
+   {
+    "value": 300,
+    "question": "“Carol of the Bells” is based on “Shchedryk,” a New Year song from this country.",
+    "answer": "Ukraine",
+    "source": "https://en.wikipedia.org/wiki/Carol_of_the_Bells",
+    "id": "d1cd6fabae"
+   },
+   {
+    "value": 300,
+    "question": "Robert L. May created Rudolph in 1939 as a booklet for this Chicago retailer.",
+    "answer": "Montgomery Ward",
+    "source": "https://en.wikipedia.org/wiki/Rudolph,_the_Red-Nosed_Reindeer_(song",
+    "note": ">",
+    "id": "52b146c785"
+   },
+   {
+    "value": 300,
+    "question": "Mel Tormé and Bob Wells wrote “The Christmas Song” (chestnuts) trying to cool off in this season.",
+    "answer": "Summer",
+    "source": "https://en.wikipedia.org/wiki/The_Christmas_Song",
+    "id": "9d10155fbf"
+   },
+   {
+    "value": 300,
+    "question": "Gene Autry said this 1946 Hollywood event gave him the idea for “Here Comes Santa Claus.”",
+    "answer": "A Christmas parade",
+    "source": "https://www.hollywoodheritage.org/post/hollywood-s-holiday-tradition-the-santa-claus-lane-christmas-parade",
+    "id": "8d4f34d3ca"
+   },
+   {
+    "value": 300,
+    "question": "“Carol” comes from Old French “carole,” originally a kind of this.",
+    "answer": "Ring dance",
+    "source": "https://www.etymonline.com/word/carol",
+    "id": "587f3e78d2"
+   },
+   {
+    "value": 400,
+    "question": "In 2022 Mariah Carey was denied a trademark on this title.",
+    "answer": "“Queen of Christmas”",
+    "source": "https://variety.com/2022/music/news/mariah-carey-loses-queen-christmas-trademark-bid-objection-elizabeth-chan-1235434668/",
+    "id": "936a36c7eb"
+   },
+   {
+    "value": 400,
+    "question": "Bing Crosby sang “The Little Drummer Boy” in a famous 1977 duet with this rock star.",
+    "answer": "David Bowie",
+    "source": "https://en.wikipedia.org/wiki/The_Little_Drummer_Boy",
+    "id": "5b160bb15c"
+   },
+   {
+    "value": 400,
+    "question": "The tune of “Hark! The Herald Angels Sing” comes from this composer’s cantata celebrating Gutenberg.",
+    "answer": "Felix Mendelssohn",
+    "source": "https://en.wikipedia.org/wiki/Hark!_How_All_the_Welkin_Rings",
+    "id": "a5bf1269bd"
+   },
+   {
+    "value": 400,
+    "question": "“We Wish You a Merry Christmas” is a traditional song from this part of England.",
+    "answer": "The West Country",
+    "source": "https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas",
+    "id": "57a35e04e6"
+   },
+   {
+    "value": 400,
+    "question": "Sammy Cahn and this composer wrote “Let It Snow!” during a July 1945 heat wave.",
+    "answer": "Jule Styne",
+    "source": "https://en.wikipedia.org/wiki/Let_It_Snow!_Let_It_Snow!_Let_It_Snow!",
+    "id": "7680dfba6f"
+   },
+   {
+    "value": 400,
+    "question": "“Joy to the World” paraphrases this numbered Psalm, not the nativity.",
+    "answer": "Psalm 98",
+    "source": "https://en.wikipedia.org/wiki/Joy_to_the_World",
+    "id": "649b5a16ab"
+   },
+   {
+    "value": 400,
+    "question": "Wham!’s “Last Christmas” took this many years to become UK Christmas No. 1.",
+    "answer": "39",
+    "source": "https://en.wikipedia.org/wiki/Last_Christmas",
+    "id": "2326fcd682"
+   },
+   {
+    "value": 400,
+    "question": "“Wassail,” as in wassailing, comes from words meaning this.",
+    "answer": "Be healthy",
+    "source": "https://www.etymonline.com/word/wassail",
+    "note": "also fits Etymology",
+    "id": "a1436f3385"
+   },
+   {
+    "value": 500,
+    "question": "This evangelist rewrote Charles Wesley’s opening into the “Hark! The Herald Angels Sing” we know.",
+    "answer": "George Whitefield",
+    "source": "https://en.wikipedia.org/wiki/Hark!_How_All_the_Welkin_Rings",
+    "id": "acd51312c0"
+   },
+   {
+    "value": 500,
+    "question": "“Good King Wenceslas” borrows its tune from a 13th-century carol about this season.",
+    "answer": "Spring",
+    "source": "https://en.wikipedia.org/wiki/Good_King_Wenceslas",
+    "id": "fa235a9d59"
+   },
+   {
+    "value": 500,
+    "question": "Reginald Fessenden reportedly played “O Holy Night” on violin in 1906 during this first (legend).",
+    "answer": "First radio broadcast of music",
+    "source": "https://www.westernjournal.com/116-years-ago-christmas-song-first-broadcast-radio/",
+    "id": "5f4f8603cc"
+   },
+   {
+    "value": 500,
+    "question": "“Nos Galan,” the Welsh tune behind “Deck the Halls,” was about this holiday.",
+    "answer": "New Year’s Eve",
+    "source": "https://en.wikipedia.org/wiki/Deck_the_Halls",
+    "id": "0e91a9664a"
+   },
+   {
+    "value": 500,
+    "question": "“Santa Baby” co-writer Tony Springer was this.",
+    "answer": "Made up (he never existed)",
+    "source": "https://jazzfuel.com/santa-baby-eartha-kitt/",
+    "id": "783955617d"
+   },
+   {
+    "value": 500,
+    "question": "Band Aid held the UK fastest-seller record until this 1997 Elton John single.",
+    "answer": "“Candle in the Wind 1997”",
+    "source": "https://en.wikipedia.org/wiki/Do_They_Know_It's_Christmas",
+    "id": "099ff4b04b"
+   },
+   {
+    "value": 500,
+    "question": "“The Little Drummer Boy” was written in 1941 under this title.",
+    "answer": "“Carol of the Drum”",
+    "source": "https://en.wikipedia.org/wiki/The_Little_Drummer_Boy",
+    "id": "dd6cf9a559"
+   },
+   {
+    "value": 500,
+    "question": "Medford, Massachusetts and this Georgia city both claim “Jingle Bells” (neither proven).",
+    "answer": "Savannah",
+    "source": "https://www.bu.edu/articles/2016/jingle-bells-history/",
+    "id": "da578da3df"
+   }
+  ],
+  "note": "Least solid: the broken-organ and Fessenden stories are legends (the questions say so); the 1914 truce singing comes from soldiers’ memoirs."
+ },
+ {
+  "title": "Christmas Movies",
+  "note": "Least solid: Nightmare's ~400 Jack heads is a 'reportedly'; Sinatra being offered Die Hard by contract and the dead squirrel each rest on one Wikipedia line.",
+  "items": [
+   {
+    "value": 100,
+    "question": "In Home Alone 2: Lost in New York, which future U.S. president cameos as himself, giving Kevin directions to the lobby of the Plaza Hotel?",
+    "answer": "Donald Trump",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone_2:_Lost_in_New_York",
+    "id": "215a8de5a5"
+   },
+   {
+    "value": 100,
+    "question": "In A Christmas Story, what gift does Ralphie desperately want, despite everyone warning he'll shoot his eye out?",
+    "answer": "A Red Ryder BB gun",
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Story",
+    "id": "bd8fe82cde"
+   },
+   {
+    "value": 100,
+    "question": "In National Lampoon's Christmas Vacation, what is the family name of Clark, Ellen, Audrey and Rusty?",
+    "answer": "Griswold",
+    "source": "https://en.wikipedia.org/wiki/National_Lampoon%27s_Christmas_Vacation",
+    "id": "c9b3ec9057"
+   },
+   {
+    "value": 100,
+    "question": "In The Muppet Christmas Carol, which Muppet plays Bob Cratchit?",
+    "answer": "Kermit the Frog",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol",
+    "id": "85ab1f1919"
+   },
+   {
+    "value": 100,
+    "question": "Which beloved actor plays the Conductor, the Hobo, Santa and more in The Polar Express?",
+    "answer": "Tom Hanks",
+    "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)",
+    "id": "0cdfc34133"
+   },
+   {
+    "value": 100,
+    "question": "In It's a Wonderful Life, Zuzu says what happens every time a bell rings?",
+    "answer": "An angel gets his wings",
+    "source": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life",
+    "id": "1d023bb975"
+   },
+   {
+    "value": 100,
+    "question": "In Gremlins, you must never feed your Mogwai after what time?",
+    "answer": "Midnight",
+    "source": "https://en.wikipedia.org/wiki/Gremlins",
+    "id": "f385c4ebdb"
+   },
+   {
+    "value": 100,
+    "question": "In the 1964 Rudolph the Red-Nosed Reindeer special, what career does the elf Hermey leave Santa's workshop to pursue?",
+    "answer": "Dentist",
+    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer_(TV_special)",
+    "id": "20c0020692"
+   },
+   {
+    "value": 200,
+    "question": "In Elf, the elves name baby Buddy after what object?",
+    "answer": "The brand label on his diaper",
+    "source": "https://en.wikipedia.org/wiki/Elf_(film)",
+    "id": "eab18ef998"
+   },
+   {
+    "value": 200,
+    "question": "In The Muppet Christmas Carol, which Muppet plays the narrator, author Charles Dickens himself?",
+    "answer": "Gonzo",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol",
+    "id": "597369baa4"
+   },
+   {
+    "value": 200,
+    "question": "In The Muppet Christmas Carol, which two grumpy balcony hecklers play Scrooge's late business partners, the Marley brothers?",
+    "answer": "Statler and Waldorf",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol",
+    "id": "cff030f696"
+   },
+   {
+    "value": 200,
+    "question": "The Oscar-nominated Santa origin story Klaus was made with which old-school animation technique, rather than CGI?",
+    "answer": "Traditional hand-drawn 2D animation",
+    "source": "https://en.wikipedia.org/wiki/Klaus_(film)",
+    "id": "42dee74a75"
+   },
+   {
+    "value": 200,
+    "question": "Which folk singing legend voices Sam the Snowman, the narrator of the 1964 Rudolph special?",
+    "answer": "Burl Ives",
+    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer_(TV_special)",
+    "id": "b41b532dbb"
+   },
+   {
+    "value": 200,
+    "question": "Which comedian voices Gizmo in Gremlins?",
+    "answer": "Howie Mandel",
+    "source": "https://en.wikipedia.org/wiki/Gremlins",
+    "id": "7022d6dc65"
+   },
+   {
+    "value": 200,
+    "question": "In Last Christmas (2019), Michelle Yeoh plays the owner of a year-round Christmas shop who goes by what festive nickname?",
+    "answer": "Santa",
+    "source": "https://en.wikipedia.org/wiki/Last_Christmas_(film)",
+    "id": "bdabde6d30"
+   },
+   {
+    "value": 200,
+    "question": "In A Christmas Story, what happens to Flick after he accepts the 'triple dog dare'?",
+    "answer": "His tongue gets stuck to a frozen flagpole",
+    "source": "https://en.wikipedia.org/wiki/A_Christmas_Story",
+    "id": "3094ffeea6"
+   },
+   {
+    "value": 300,
+    "question": "Die Hard's Nakatomi Plaza is a real Los Angeles skyscraper in Century City. What is its actual name?",
+    "answer": "Fox Plaza",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard",
+    "id": "fcc263f6c6"
+   },
+   {
+    "value": 300,
+    "question": "In Home Alone, the gangster movie Kevin watches, Angels with Filthy Souls, parodies which 1938 film?",
+    "answer": "Angels with Dirty Faces",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone",
+    "id": "4a36a6e144"
+   },
+   {
+    "value": 300,
+    "question": "In Scrooged, Bill Murray's cynical Frank Cross is the president of which fictional TV network?",
+    "answer": "IBC",
+    "source": "https://en.wikipedia.org/wiki/Scrooged",
+    "id": "0385c257a0"
+   },
+   {
+    "value": 300,
+    "question": "Which Aerosmith frontman voices the Elf Lieutenant in The Polar Express?",
+    "answer": "Steven Tyler",
+    "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)",
+    "id": "94d22a64d1"
+   },
+   {
+    "value": 300,
+    "question": "Which famous filmmaking brothers developed the idea for Bad Santa and served as executive producers?",
+    "answer": "Joel and Ethan Coen (the Coen brothers)",
+    "source": "https://en.wikipedia.org/wiki/Bad_Santa",
+    "id": "3bdb120826"
+   },
+   {
+    "value": 300,
+    "question": "In Christmas Vacation, the bonus Clark expects turns out to be a one-year membership in what club?",
+    "answer": "The Jelly of the Month Club",
+    "source": "https://en.wikipedia.org/wiki/National_Lampoon%27s_Christmas_Vacation",
+    "id": "269d0a85d0"
+   },
+   {
+    "value": 300,
+    "question": "Which actor won the BAFTA for playing washed-up rocker Billy Mack in Love Actually?",
+    "answer": "Bill Nighy",
+    "source": "https://en.wikipedia.org/wiki/Love_Actually",
+    "id": "acd5ac2a3e"
+   },
+   {
+    "value": 300,
+    "question": "Trading Places pairs Eddie Murphy with which former Saturday Night Live castmate and Ghostbusters star?",
+    "answer": "Dan Aykroyd",
+    "source": "https://en.wikipedia.org/wiki/Trading_Places",
+    "id": "45857b2e9d"
+   },
+   {
+    "value": 400,
+    "question": "John Candy did his cameo in Home Alone as a favor to John Hughes. About how much was he paid: $414, $41,400, or $4 million?",
+    "answer": "$414",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone",
+    "id": "be59d0a98b"
+   },
+   {
+    "value": 400,
+    "question": "Which British actor, famous as Dr. Frank-N-Furter, plays the Plaza Hotel concierge Mr. Hector in Home Alone 2?",
+    "answer": "Tim Curry",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone_2:_Lost_in_New_York",
+    "id": "458fa36170"
+   },
+   {
+    "value": 400,
+    "question": "Santa's visit to the Island of Misfit Toys wasn't in the original 1964 Rudolph. Why was it added in 1965?",
+    "answer": "Viewers wrote in asking for it",
+    "source": "https://en.wikipedia.org/wiki/Rudolph_the_Red-Nosed_Reindeer_(TV_special)",
+    "id": "5488312d56"
+   },
+   {
+    "value": 400,
+    "question": "Billy Mack's music video in Love Actually pays tribute to which Robert Palmer video?",
+    "answer": "Addicted to Love",
+    "source": "https://en.wikipedia.org/wiki/Love_Actually",
+    "id": "2d096ce18e"
+   },
+   {
+    "value": 400,
+    "question": "For the squirrel-in-the-tree scene in Christmas Vacation, what happened to the first trained squirrel the crew hired?",
+    "answer": "It died of a heart attack",
+    "source": "https://en.wikipedia.org/wiki/National_Lampoon%27s_Christmas_Vacation",
+    "id": "99bc7cb991"
+   },
+   {
+    "value": 400,
+    "question": "Which legendary singer had to be offered Die Hard's John McClane role first, because of a contract from an earlier film?",
+    "answer": "Frank Sinatra",
+    "source": "https://en.wikipedia.org/wiki/Die_Hard",
+    "id": "24838137b1"
+   },
+   {
+    "value": 400,
+    "question": "Macy's refused to let the 1994 Miracle on 34th Street remake use its name. What fictional store replaced it?",
+    "answer": "Cole's",
+    "source": "https://en.wikipedia.org/wiki/Miracle_on_34th_Street",
+    "id": "bf1e7afa30"
+   },
+   {
+    "value": 400,
+    "question": "White Christmas (1954) was the first film released in which Paramount widescreen process?",
+    "answer": "VistaVision",
+    "source": "https://en.wikipedia.org/wiki/White_Christmas_(film)",
+    "id": "4e78b3bf32"
+   },
+   {
+    "value": 500,
+    "question": "Joe Pesci got his Home Alone call times moved from 7 a.m. to 9 a.m. so he could do what first?",
+    "answer": "Play nine holes of golf",
+    "source": "https://en.wikipedia.org/wiki/Home_Alone",
+    "id": "577d9c3004"
+   },
+   {
+    "value": 500,
+    "question": "Which Disney executive had the song 'When Love Is Gone' cut from The Muppet Christmas Carol, saying kids wouldn't like it?",
+    "answer": "Jeffrey Katzenberg",
+    "source": "https://en.wikipedia.org/wiki/The_Muppet_Christmas_Carol",
+    "id": "d73c85676f"
+   },
+   {
+    "value": 500,
+    "question": "Jack Skellington's puppet in The Nightmare Before Christmas reportedly had around how many interchangeable heads?",
+    "answer": "Around 400",
+    "source": "https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas",
+    "id": "d9086f4d20"
+   },
+   {
+    "value": 500,
+    "question": "Section 746 of the Dodd-Frank Act is informally named after which Christmas-movie star?",
+    "answer": "Eddie Murphy (the 'Eddie Murphy rule', from Trading Places)",
+    "source": "https://en.wikipedia.org/wiki/Trading_Places",
+    "id": "04a8f1f036"
+   },
+   {
+    "value": 500,
+    "question": "In Elf, Buddy's giant belch after chugging a two-liter Coke was actually dubbed by which voice actor?",
+    "answer": "Maurice LaMarche",
+    "source": "https://en.wikipedia.org/wiki/Elf_(film)",
+    "id": "1cb0d94443"
+   },
+   {
+    "value": 500,
+    "question": "The Polar Express held the IMAX 3D box-office record until which 2009 film broke it?",
+    "answer": "Avatar",
+    "source": "https://en.wikipedia.org/wiki/The_Polar_Express_(film)",
+    "id": "a4489612ae"
+   },
+   {
+    "value": 500,
+    "question": "A 1947 FBI memo claimed It's a Wonderful Life casting Lionel Barrymore as the villainous banker Potter was what kind of plot?",
+    "answer": "A Communist trick to discredit bankers",
+    "source": "https://en.wikipedia.org/wiki/It%27s_a_Wonderful_Life",
+    "id": "017896b50a"
+   },
+   {
+    "value": 500,
+    "question": "Which Star Trek captain recorded a longer Santa narration for The Nightmare Before Christmas that was cut from the film but appears on the soundtrack?",
+    "answer": "Patrick Stewart",
+    "source": "https://en.wikipedia.org/wiki/The_Nightmare_Before_Christmas",
+    "id": "ccd87d7c77"
+   }
+  ]
+ },
+ {
+  "title": "War on Christmas",
+  "note": "Least solid: Midnight Mass reaching Rome around 430 and Hippolytus as the earliest Dec 25 source each rest on one Wikipedia line; January 7 is Christmas only for some Orthodox churches.",
+  "items": [
+   {
+    "value": 100,
+    "question": "What three gifts did the Wise Men bring to the child Jesus?",
+    "answer": "Gold, frankincense and myrrh (Matthew 2:11)",
+    "source": "https://en.wikipedia.org/wiki/Magi",
+    "id": "ae17f3c252"
+   },
+   {
+    "value": 100,
+    "question": "On what date is Epiphany celebrated?",
+    "answer": "January 6",
+    "source": "https://en.wikipedia.org/wiki/Epiphany_(holiday)",
+    "id": "1990b3c045"
+   },
+   {
+    "value": 100,
+    "question": "What animal did Jesus ride into Jerusalem on?",
+    "answer": "A donkey (Matthew 21:1-11)",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+21%3A1-11&version=NIV",
+    "id": "2040eb5324"
+   },
+   {
+    "value": 100,
+    "question": "In which town was Jesus born, according to Matthew and Luke?",
+    "answer": "Bethlehem (Matthew 2:1)",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV",
+    "id": "4b0f7df4db"
+   },
+   {
+    "value": 100,
+    "question": "Which angel told Mary she would bear a son named Jesus?",
+    "answer": "Gabriel (Luke 1:26-31)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+1%3A26-38&version=NIV",
+    "id": "f75ea4cbff"
+   },
+   {
+    "value": 100,
+    "question": "With no guest room available, what did Mary lay the newborn Jesus in?",
+    "answer": "A manger (Luke 2:7)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV",
+    "id": "b6a5cb4c36"
+   },
+   {
+    "value": 100,
+    "question": "Which king ordered the killing of boys in Bethlehem two years old and under?",
+    "answer": "Herod (Herod the Great; Matthew 2:16)",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV",
+    "id": "01602fd28f"
+   },
+   {
+    "value": 100,
+    "question": "In Luke, who were watching their flocks at night when angels told them Jesus was born?",
+    "answer": "Shepherds (Luke 2:8-12)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV",
+    "id": "282405d7e2"
+   },
+   {
+    "value": 200,
+    "question": "In which Galilean town did the angel Gabriel visit Mary?",
+    "answer": "Nazareth (Luke 1:26)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+1%3A26-38&version=NIV",
+    "id": "8d6619ab51"
+   },
+   {
+    "value": 200,
+    "question": "Which Roman emperor's census decree brought Joseph and Mary to Bethlehem?",
+    "answer": "Caesar Augustus (Luke 2:1)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV",
+    "id": "fbbf4ed7b0"
+   },
+   {
+    "value": 200,
+    "question": "Saint Nicholas, the inspiration for Santa Claus, was bishop of which city in what is now Turkey?",
+    "answer": "Myra",
+    "source": "https://en.wikipedia.org/wiki/Saint_Nicholas",
+    "id": "3ad1579cdb"
+   },
+   {
+    "value": 200,
+    "question": "On what date is Saint Nicholas's feast day?",
+    "answer": "December 6",
+    "source": "https://en.wikipedia.org/wiki/Saint_Nicholas",
+    "id": "c9dcdc54b5"
+   },
+   {
+    "value": 200,
+    "question": "To which country did Joseph take Mary and Jesus to escape Herod?",
+    "answer": "Egypt (Matthew 2:13-14)",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV",
+    "id": "185d37e492"
+   },
+   {
+    "value": 200,
+    "question": "How many Sundays are there in Advent?",
+    "answer": "Four",
+    "source": "https://en.wikipedia.org/wiki/Advent",
+    "id": "700ab0f36c"
+   },
+   {
+    "value": 200,
+    "question": "The word “Advent” comes from a Latin word meaning what?",
+    "answer": "Coming or arrival (adventus)",
+    "source": "https://en.wikipedia.org/wiki/Advent",
+    "id": "7ecce3812c"
+   },
+   {
+    "value": 200,
+    "question": "What is the French word for a nativity scene, also called a manger scene?",
+    "answer": "A crèche",
+    "source": "https://en.wikipedia.org/wiki/Nativity_scene",
+    "id": "b9435a7826"
+   },
+   {
+    "value": 300,
+    "question": "Tapped from Boswellia trees, which of the Wise Men's gifts is a resin also called olibanum?",
+    "answer": "Frankincense",
+    "source": "https://en.wikipedia.org/wiki/Frankincense",
+    "id": "95a6606178"
+   },
+   {
+    "value": 300,
+    "question": "Gabriel also appeared to which priest to foretell John the Baptist's birth, leaving him unable to speak?",
+    "answer": "Zechariah (Luke 1:11-20)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+1%3A5-25&version=NIV",
+    "id": "c15e47ff29"
+   },
+   {
+    "value": 300,
+    "question": "In 1223, St. Francis of Assisi staged the first live nativity scene near which Italian town?",
+    "answer": "Greccio",
+    "source": "https://en.wikipedia.org/wiki/Nativity_scene",
+    "id": "4841b1b164"
+   },
+   {
+    "value": 300,
+    "question": "Churches that still keep Christmas on the old Julian calendar celebrate it on what modern date?",
+    "answer": "January 7",
+    "source": "https://en.wikipedia.org/wiki/Christmas",
+    "id": "e6335956c7"
+   },
+   {
+    "value": 300,
+    "question": "On an Advent wreath, the candle for the third Sunday, Gaudete Sunday, is traditionally which color?",
+    "answer": "Rose (pink)",
+    "source": "https://en.wikipedia.org/wiki/Advent_wreath",
+    "id": "fabcab5ade"
+   },
+   {
+    "value": 300,
+    "question": "Traditionally, how many days does the Christmas season, Christmastide, last?",
+    "answer": "Twelve",
+    "source": "https://en.wikipedia.org/wiki/Christmas",
+    "id": "3dd23d74c0"
+   },
+   {
+    "value": 300,
+    "question": "Which feast on February 2, forty days after Christmas, marks Jesus's presentation at the Temple?",
+    "answer": "Candlemas",
+    "source": "https://en.wikipedia.org/wiki/Candlemas",
+    "id": "983a4203c1"
+   },
+   {
+    "value": 300,
+    "question": "In Matthew 1, which name, meaning “God with us,” is given to the promised child?",
+    "answer": "Immanuel",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+1%3A18-25&version=NIV",
+    "id": "a790aaaa00"
+   },
+   {
+    "value": 400,
+    "question": "Mark 15:23 says Jesus was offered wine mixed with which substance, also one of the Magi's gifts?",
+    "answer": "Myrrh",
+    "source": "https://en.wikipedia.org/wiki/Myrrh",
+    "id": "10bcb2090f"
+   },
+   {
+    "value": 400,
+    "question": "According to Matthew 2:11, in what kind of building did the Magi find the child Jesus?",
+    "answer": "A house (Matthew never mentions a manger or stable)",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV",
+    "id": "29ab2f9adc"
+   },
+   {
+    "value": 400,
+    "question": "Despite “We Three Kings,” how many Magi does Matthew's Gospel say visited Jesus?",
+    "answer": "It never says (only three gifts are named)",
+    "source": "https://www.biblegateway.com/passage/?search=Matthew+2&version=NIV",
+    "id": "26d38fc950"
+   },
+   {
+    "value": 400,
+    "question": "Which Austrian priest wrote the words to “Silent Night,” first sung on Christmas Eve 1818?",
+    "answer": "Joseph Mohr",
+    "source": "https://en.wikipedia.org/wiki/Silent_Night",
+    "id": "bae44b11f0"
+   },
+   {
+    "value": 400,
+    "question": "What offering did Mary and Joseph bring to the Temple for her purification in Luke 2:24?",
+    "answer": "A pair of doves or two young pigeons",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+2&version=NIV",
+    "id": "23910d1fea"
+   },
+   {
+    "value": 400,
+    "question": "In the famous legend, St. Nicholas secretly paid the dowries of how many poor daughters?",
+    "answer": "Three",
+    "source": "https://en.wikipedia.org/wiki/Saint_Nicholas",
+    "id": "40bedf82a8"
+   },
+   {
+    "value": 400,
+    "question": "Which religious group's Parliament banned Christmas celebrations in England in 1647?",
+    "answer": "The Puritans (restored in 1660)",
+    "source": "https://en.wikipedia.org/wiki/Christmas",
+    "id": "d9fba9417a"
+   },
+   {
+    "value": 400,
+    "question": "When Jesus was twelve, after how many days did Mary and Joseph find him in the Temple courts?",
+    "answer": "Three days (Luke 2:46)",
+    "source": "https://www.biblegateway.com/passage/?search=Luke+2%3A41-52&version=NIV",
+    "id": "2e7c38a31b"
+   },
+   {
+    "value": 500,
+    "question": "The Hebrew word “levonah” names which of the Magi's gifts, burned as an offering in Exodus?",
+    "answer": "Frankincense",
+    "source": "https://en.wikipedia.org/wiki/Frankincense",
+    "id": "bd24db4cd0"
+   },
+   {
+    "value": 500,
+    "question": "Midnight Mass reached Rome around 430 at which basilica, named for Jesus's mother?",
+    "answer": "St. Mary Major (Santa Maria Maggiore)",
+    "source": "https://en.wikipedia.org/wiki/Midnight_Mass",
+    "id": "76f5ea618d"
+   },
+   {
+    "value": 500,
+    "question": "Which Moravian bishop began the Christingle tradition in Germany in 1747?",
+    "answer": "Johannes de Watteville",
+    "source": "https://en.wikipedia.org/wiki/Christingle",
+    "id": "90480b97e7"
+   },
+   {
+    "value": 500,
+    "question": "Which Lutheran pastor in Hamburg created the modern Advent wreath in 1839?",
+    "answer": "Johann Hinrich Wichern",
+    "source": "https://en.wikipedia.org/wiki/Advent_wreath",
+    "id": "4288824b4e"
+   },
+   {
+    "value": 500,
+    "question": "Writing in the early 3rd century, who is the earliest known source for December 25 as Jesus's birthday?",
+    "answer": "Hippolytus of Rome",
+    "source": "https://en.wikipedia.org/wiki/Nativity_of_Jesus",
+    "id": "29de3a6f69"
+   },
+   {
+    "value": 500,
+    "question": "In 567, which church council made the twelve days from Christmas to Epiphany a festive season?",
+    "answer": "The Council of Tours",
+    "source": "https://en.wikipedia.org/wiki/Christmas",
+    "id": "1788b96035"
+   },
+   {
+    "value": 500,
+    "question": "On what date do Western churches keep the Feast of the Holy Innocents?",
+    "answer": "December 28",
+    "source": "https://en.wikipedia.org/wiki/Massacre_of_the_Innocents",
+    "id": "f93b7e8205"
+   },
+   {
+    "value": 500,
+    "question": "In 327, Emperor Constantine commissioned which church over the traditional site of Jesus's birth?",
+    "answer": "The Church of the Nativity",
+    "source": "https://en.wikipedia.org/wiki/Bethlehem",
+    "id": "1a7ac5cb32"
+   },
+   {
+    "value": 100,
+    "question": "What sign in the sky led the Wise Men to the newborn Jesus?",
+    "answer": "The Star of Bethlehem (Matthew 2:2, 2:9)",
+    "source": "https://en.wikipedia.org/wiki/Star_of_Bethlehem",
+    "id": "c05544c849"
+   },
+   {
+    "value": 200,
+    "question": "What color is the center candle on an Advent wreath?",
+    "answer": "White (the Christ candle, lit Christmas Eve or Day)",
+    "source": "https://en.wikipedia.org/wiki/Advent_wreath",
+    "id": "3943ec638c"
+   }
+  ]
+ }
+]

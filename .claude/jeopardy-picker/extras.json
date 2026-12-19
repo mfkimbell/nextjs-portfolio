@@ -1,0 +1,60 @@
+{
+ "Tradition Tradition": [
+  {
+   "value": 200,
+   "question": "In “The Twelve Days of Christmas,” what does my true love give to me on the tenth day?",
+   "answer": "Ten lords a-leaping",
+   "source": "https://en.wikipedia.org/wiki/The_Twelve_Days_of_Christmas_(song)"
+  }
+ ],
+ "Holiday Etymology": [
+  {
+   "value": 100,
+   "question": "The name of Santa's reindeer Blitzen comes from the German word Blitz. What does it mean?",
+   "answer": "Lightning",
+   "source": "https://en.wiktionary.org/wiki/Blitz"
+  },
+  {
+   "value": 200,
+   "question": "Santa's reindeer Donner takes its name from the German word for what?",
+   "answer": "Thunder",
+   "source": "https://en.wiktionary.org/wiki/Donner"
+  },
+  {
+   "value": 200,
+   "question": "Before it was a reindeer's name, “vixen” meant a female of which animal?",
+   "answer": "A fox",
+   "source": "https://en.wiktionary.org/wiki/vixen"
+  },
+  {
+   "value": 300,
+   "question": "“Reindeer” comes from Old Norse hreindýri. The dýr half meant what?",
+   "answer": "Animal (hreinn + dýr = reindeer-animal)",
+   "source": "https://en.wiktionary.org/wiki/reindeer"
+  },
+  {
+   "value": 300,
+   "question": "Which 1823 poem first named eight of Santa's reindeer?",
+   "answer": "“A Visit from St. Nicholas” (“’Twas the Night Before Christmas”)",
+   "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer"
+  },
+  {
+   "value": 400,
+   "question": "Rudolph was created in 1939 as a giveaway booklet for which department store chain?",
+   "answer": "Montgomery Ward",
+   "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer"
+  },
+  {
+   "value": 500,
+   "question": "In the 1823 poem, Donner and Blitzen had Dutch names meaning thunder and lightning. What were they?",
+   "answer": "Dunder and Blixem",
+   "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer"
+  },
+  {
+   "value": 500,
+   "question": "A 1902 Santa book by the author of The Wizard of Oz named ten reindeer, including Flossie and this rhyming partner.",
+   "answer": "Glossie (L. Frank Baum)",
+   "source": "https://en.wikipedia.org/wiki/Santa_Claus%27s_reindeer"
+  }
+ ]
+}

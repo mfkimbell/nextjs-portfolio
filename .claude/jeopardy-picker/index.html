@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeopardy question picker</title>
+<style>
+  :root { --blue:#060ce9; --deep:#030a6b; --gold:#e8b53d; --ink:#f4f4ff; --muted:#a9addf; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.4 system-ui, sans-serif; background:var(--deep); color:var(--ink); }
+  @media (max-height:700px), (max-width:600px) { header { position:static !important; } }
+  header { position:sticky; top:0; z-index:5; background:#02064a; border-bottom:3px solid #000; padding:10px 16px; }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  h1 { margin:0; font-size:20px; letter-spacing:.04em; text-transform:uppercase; color:var(--gold); }
+  button { font:inherit; cursor:pointer; border:0; border-radius:6px; padding:8px 14px; }
+  .primary { background:var(--gold); color:#000; font-weight:700; }
+  .ghost { background:transparent; color:var(--muted); border:1px solid #3a3f9a; }
+  #status { color:var(--muted); }
+  .mini { display:grid; overflow-x:auto; gap:3px; margin-top:10px; background:#000; padding:3px; }
+  .mini .h { background:var(--blue); font-size:11px; font-weight:700; text-transform:uppercase; padding:4px; text-align:center; cursor:pointer; }
+  .mini .h.on { outline:2px solid var(--gold); outline-offset:-2px; }
+  .mini .c { background:var(--blue); font-size:11px; padding:4px; min-height:34px; color:var(--muted); cursor:pointer; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .mini .c.f { color:var(--ink); }
+  .mini .c b { color:var(--gold); }
+  .mini .c.extra { background:#7a1020; }
+  .mini .n { font-weight:400; opacity:.8; }
+  .mini .n.over { color:#ff8a8a; opacity:1; }
+  .specials { max-width:1000px; margin:12px auto 0; padding:10px 14px; border:2px dashed var(--gold); border-radius:8px; color:var(--muted); font-size:13px; }
+  .specials b { color:var(--gold); }
+  .specials span { display:inline-block; background:#0a118a; color:var(--ink); border-radius:4px; padding:2px 8px; margin:4px 6px 0 0; }
+  main { max-width:1000px; margin:0 auto; padding:16px; }
+  .cat-title { font-size:26px; font-weight:800; text-transform:uppercase; margin:8px 0 2px; outline:none; }
+  .note { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  h3 { color:var(--gold); margin:22px 0 8px; font-size:18px; }
+  .card { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:start; background:#0a118a; border:2px solid transparent; border-radius:8px; padding:10px 12px; margin:6px 0; cursor:pointer; }
+  .card:hover { border-color:#3a3f9a; }
+  .card.picked { border-color:var(--gold); background:#1a1f9e; }
+  .card.taken { opacity:.55; }
+  .tick { width:22px; height:22px; border-radius:50%; border:2px solid var(--muted); margin-top:2px; display:grid; place-items:center; font-weight:900; color:#000; }
+  .picked .tick { background:var(--gold); border-color:var(--gold); }
+  .q { outline:none; }
+  .a { color:var(--gold); font-style:italic; margin-top:4px; outline:none; min-width:60px; display:inline-block; }
+  .a:empty::before { content:"type the answer…"; color:#6c70b8; }
+  .meta { font-size:12px; color:var(--muted); margin-top:4px; }
+  .meta a { color:var(--muted); }
+  .tag { font-size:11px; background:var(--gold); color:#000; border-radius:4px; padding:1px 6px; margin-right:6px; font-weight:700; }
+  select { font:inherit; background:#02064a; color:var(--ink); border:1px solid #3a3f9a; border-radius:6px; padding:4px; }
+  dialog { background:#02064a; color:var(--ink); border:2px solid var(--gold); border-radius:10px; width:min(800px,92vw); }
+  dialog textarea { width:100%; height:50vh; background:#000; color:#cfe; font:12px ui-monospace,monospace; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Pick your board</h1>
+    <button class="primary" id="save">Save</button>
+    <button class="primary" id="copy">Copy picks</button>
+    <button class="ghost" id="show">Show picks</button>
+    <button class="ghost" id="reset">Clear all</button>
+    <button class="ghost" id="restore">Undo a wipe</button>
+    <span id="status"></span>
+    <span id="disk" style="color:#8fd18f"></span>
+  </div>
+  <div class="mini" id="mini"></div>
+</header>
+<div class="specials"><b>Double / Triple / Quadruple Jeopardy</b> — separate from these picks; each game drops them on 3 random squares (never $100), replacing the clue there:
+  <span>2× NORAD Santa height (57 in)</span><span>3× cookies + milk calories (688)</span><span>4× live-action Grinch budget ($123M)</span></div>
+<main id="main"></main>
+<dialog id="dlg"><p>Your picks (also copied if the clipboard allowed it):</p><textarea id="out" readonly></textarea><p><button class="primary" id="close">Close</button></p></dialog>
+
+<script>
+const VALUES = [100, 200, 300, 400, 500];
+// ?scratch in the URL uses a separate save, for testing without touching real picks.
+const SCRATCH = new URLSearchParams(location.search).has("scratch");
+const OLD_KEY = "jeopardy-picker-v1", KEY = SCRATCH ? "jeopardy-picker-scratch" : "jeopardy-picker-v3";
+const HISTORY = KEY + "-history"; // last 50 saves, newest first, so a wipe can be undone
+let cats = [];
+// saved: { active: category title, titles:{original title: new title}, liked:{id:true}, edits:{id:{question,answer,value}} }
+// Keyed by stable question id, so adding/removing questions or categories never moves a pick.
+// The picker server holds the truth (saves/<DISK>.json). Each click or edit is sent on its own
+// and merged there, so several open copies of this page can never erase each other's work.
+const DISK = SCRATCH ? "scratch" : "latest";
+let saved = { titles: {}, liked: {}, edits: {} };
+let active = 0; // index of the category on screen (per tab, not saved to disk)
+let pending = 0, queue = Promise.resolve();
+const typing = () => !!document.activeElement?.matches?.("[contenteditable]");
+const setDisk = t => { document.getElementById("disk").textContent = t; };
+
+function adopt(state) { // take the server's state; don't redraw the card being typed in
+  const now = JSON.stringify({ titles: {}, liked: {}, edits: {}, ...state });
+  if (now === JSON.stringify(saved)) return;
+  saved = JSON.parse(now);
+  localStorage.setItem(KEY, now);
+  const hist = JSON.parse(localStorage.getItem(HISTORY) || "[]");
+  localStorage.setItem(HISTORY, JSON.stringify([{ at: Date.now(), state: now }, ...hist].slice(0, 50)));
+  if (cats.length) { renderMini(); if (!typing()) renderCat(); }
+}
+function send(change) { // already applied on screen; now apply it on the server, in order
+  pending++;
+  queue = queue.then(async () => {
+    const r = await fetch(`change?name=${DISK}`, { method: "POST", body: JSON.stringify(change) });
+    if (!r.ok) throw new Error();
+    pending--;
+    if (!pending) adopt(await r.json());
+    setDisk(`Saved to disk ${new Date().toLocaleTimeString()}`);
+  }).catch(() => { pending = 0; setDisk("⚠ NOT SAVED — is the picker server running?"); });
+}
+setInterval(async () => { // pick up changes made in other tabs and browsers
+  if (pending) return;
+  try { const r = await fetch(`saves/${DISK}.json`); if (r.ok && !pending) adopt(await r.json()); } catch {}
+}, 2000);
+
+function restoreFromHistory() {
+  const hist = JSON.parse(localStorage.getItem(HISTORY) || "[]")
+    .map(h => ({ ...h, n: Object.keys(JSON.parse(h.state).liked || {}).length }));
+  if (!hist.length) return alert("No history yet.");
+  const best = hist.find(h => h.n === Math.max(...hist.map(x => x.n)));
+  if (!confirm(`Restore the save from ${new Date(best.at).toLocaleTimeString()} with ${best.n} picks?`)) return;
+  saved = JSON.parse(best.state); render(); send({ op: "replace", state: saved });
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+const idOf = (ci, ii) => cats[ci].items[ii].id;
+const item = (ci, ii) => ({ ...cats[ci].items[ii], ...(saved.edits[idOf(ci, ii)] || {}) });
+const title = ci => saved.titles[cats[ci].title] ?? cats[ci].title;
+const isLiked = (ci, ii) => !!saved.liked[idOf(ci, ii)];
+const liked = ci => cats[ci].items.map((_, ii) => ii).filter(ii => isLiked(ci, ii));
+function edit(ci, ii, patch) {
+  const k = idOf(ci, ii);
+  saved.edits[k] = { ...(saved.edits[k] || {}), ...patch };
+  for (const field in patch) send({ op: "edit", id: k, field, value: patch[field] });
+}
+
+function toggle(ci, ii) {
+  const k = idOf(ci, ii), on = !saved.liked[k];
+  if (on) saved.liked[k] = true; else delete saved.liked[k];
+  render(); send({ op: "like", id: k, on });
+}
+function setValue(ci, ii, v) { edit(ci, ii, { value: v }); render(); }
+
+/** A category's liked questions, cheapest first (no value = last), each tagged with its board square. */
+function board(ci) {
+  return liked(ci).map(ii => ({ ...item(ci, ii), ii }))
+    .sort((x, y) => (x.value || 999) - (y.value || 999));
+}
+
+function result() {
+  return cats.map((c, ci) => ({
+    title: title(ci),
+    // Board value comes from position in the column ($100 top … $500), not the question's suggested value.
+    picked: board(ci).map((it, r) => ({ value: VALUES[r] ?? "extra", question: it.question, answer: it.answer || "MISSING ANSWER" })),
+  }));
+}
+
+function renderMini() {
+  const m = document.getElementById("mini");
+  const rows = Math.max(5, ...cats.map((c, ci) => liked(ci).length));
+  let h = cats.map((c, ci) => `<div class="h ${ci === active ? "on" : ""}" data-cat="${ci}">${esc(title(ci))} <span class="n ${liked(ci).length > 5 ? "over" : ""}">${liked(ci).length}/5</span></div>`).join("");
+  for (let r = 0; r < rows; r++) h += cats.map((c, ci) => {
+    const it = board(ci)[r];
+    const extra = r >= 5 ? " extra" : "";
+    return it
+      ? `<div class="c f${extra}" data-cat="${ci}" title="${esc(it.question)}"><b>${r < 5 ? "$" + VALUES[r] : "extra"}</b> ${esc(it.question)}</div>`
+      : `<div class="c" data-cat="${ci}"></div>`;
+  }).join("");
+  m.style.gridTemplateColumns = `repeat(${cats.length}, minmax(110px, 1fr))`;
+  m.innerHTML = h;
+  const done = cats.reduce((n, c, ci) => n + liked(ci).length, 0);
+  document.getElementById("status").textContent = `${done} picked · board needs ${cats.length * 5}`;
+}
+
+function renderCat() {
+  const ci = active, c = cats[ci];
+  let h = `<div class="cat-title" contenteditable data-title>${esc(title(ci))}</div>`;
+  h += `<p class="note">Click every question you like — it drops onto this category's column up top, cheapest first, and the column counts $100 to $500 top to bottom. Pick as many as you want; extras past 5 show in red and we'll trim later. Question and answer text are editable. ${c.note ? esc(c.note) : ""}</p>`;
+  const isNew = it => cats[ci].items[it.ii].new;
+  const groups = [
+    ["New questions", isNew],
+    ["About you two (type your answer)", it => cats[ci].items[it.ii].fill && !(cats[ci].items[it.ii].value)],
+  ];
+  for (const v of VALUES) groups.push([`$${v}`, it => cats[ci].items[it.ii].value === v && !isNew(it)]);
+  const all = c.items.map((_, ii) => ({ ...item(ci, ii), ii }));
+  for (const [label, test] of groups) {
+    const list = all.filter(test);
+    if (!list.length) continue;
+    h += `<h3>${label}</h3>`;
+    for (const it of list) {
+      const on = isLiked(ci, it.ii);
+      h += `<div class="card ${on ? "picked" : ""}" data-ii="${it.ii}">
+        <div class="tick">${on ? "✓" : ""}</div>
+        <div>
+          <div class="q" contenteditable data-f="question">${esc(it.question)}</div>
+          <div class="a" contenteditable data-f="answer">${esc(it.answer)}</div>
+          <div class="meta">${it.new ? `<span class="tag">NEW · suggested $${it.value}</span>` : ""}${it.source ? `<a href="${esc(it.source)}" target="_blank" rel="noopener">source</a>` : ""}${it.note ? " · " + esc(it.note) : ""}</div>
+        </div>
+        <select data-v>${['<option value="">$?</option>', ...VALUES.map(v => `<option ${it.value === v ? "selected" : ""}>${v}</option>`)].join("")}</select>
+      </div>`;
+    }
+  }
+  document.getElementById("main").innerHTML = h;
+}
+
+function render() { renderMini(); renderCat(); }
+function flash(t) { const s = document.getElementById("status"); s.textContent = t; setTimeout(renderMini, 1800); }
+
+document.getElementById("mini").addEventListener("click", e => {
+  const el = e.target.closest("[data-cat]"); if (!el) return;
+  active = +el.dataset.cat; localStorage.setItem(KEY + "-active", cats[active].title); render(); scrollTo(0, 0);
+});
+const main = document.getElementById("main");
+main.addEventListener("click", e => {
+  if (e.target.closest("[contenteditable], select, a")) return;
+  const card = e.target.closest(".card"); if (card) toggle(active, +card.dataset.ii);
+});
+main.addEventListener("change", e => {
+  if (e.target.matches("[data-v]")) setValue(active, +e.target.closest(".card").dataset.ii, +e.target.value || null);
+});
+main.addEventListener("focusout", e => {
+  const el = e.target;
+  if (el.matches("[data-title]")) {
+    const cat = cats[active].title, value = el.textContent.trim();
+    saved.titles[cat] = value; renderMini(); send({ op: "title", cat, value }); return;
+  }
+  if (!el.matches("[data-f]")) return;
+  const ii = +el.closest(".card").dataset.ii, f = el.dataset.f;
+  const text = el.textContent.trim();
+  if (text !== item(active, ii)[f]) { edit(active, ii, { [f]: text }); renderMini(); }
+});
+main.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[contenteditable]")) { e.preventDefault(); e.target.blur(); } });
+
+function showOut() { const t = JSON.stringify(result(), null, 2); document.getElementById("out").value = t; document.getElementById("dlg").showModal(); return t; }
+document.getElementById("copy").onclick = async () => {
+  const t = JSON.stringify(result(), null, 2);
+  try { await navigator.clipboard.writeText(t); flash("Copied — paste it to Claude"); } catch { showOut(); }
+};
+document.getElementById("show").onclick = showOut;
+document.getElementById("restore").onclick = restoreFromHistory;
+document.getElementById("save").onclick = async () => {
+  await queue; // let pending changes land first
+  const r = await fetch(`snapshot?name=${DISK}`, { method: "POST" }).catch(() => null);
+  if (r?.ok) setDisk(`Saved a copy ${new Date().toLocaleTimeString()}`); else alert("Couldn't reach the picker server.");
+};
+document.getElementById("close").onclick = () => document.getElementById("dlg").close();
+document.getElementById("reset").onclick = () => {
+  if (!confirm("Clear every pick and edit?")) return;
+  saved = { titles: {}, liked: {}, edits: {} }; render(); send({ op: "replace", state: saved });
+};
+
+if (SCRATCH) document.title = "SCRATCH — " + document.title;
+Promise.all([
+  fetch("questions.json").then(r => r.json()),
+  fetch(`saves/${DISK}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
+]).then(([data, disk]) => {
+  cats = data;
+  if (disk) adopt(disk);
+  else { // server has no save yet (or is down): use this browser's copy
+    const local = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (local) adopt(local);
+  }
+  active = Math.max(0, cats.findIndex(c => c.title === localStorage.getItem(KEY + "-active")));
+  render();
+});
+</script>
+</body>
+</html>
