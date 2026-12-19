@@ -20,6 +20,8 @@ const BTN = `${DISPLAY} uppercase tracking-wider font-bold rounded-md px-6 py-3 
 function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
   const { snap, error } = useGame(code, hostKey);
   const [actionErr, setActionErr] = useState("");
+  // Local to this screen: keeps the answer off the host's display in case others can see it.
+  const [showAnswer, setShowAnswer] = useState(false);
   const send: Send = async (action) => {
     const res = await fetch(`/api/jeopardy/${code}/host`, {
       method: "POST",
@@ -52,8 +54,13 @@ function HostControls({ code, hostKey }: { code: string; hostKey: string }) {
       {s.phase !== "setup" && s.phase !== "board" && (
         <>
           <div className="h-[42vh] flex">
-            <ClueCard state={s} answer compact />
+            <ClueCard state={s} answer={showAnswer} compact />
           </div>
+          {s.phase !== "answer" && (
+            <button className="self-center text-white/70 underline" onClick={() => setShowAnswer(!showAnswer)}>
+              {showAnswer ? "Hide answer" : "Show answer"}
+            </button>
+          )}
           <Controls snap={snap} send={send} pts={pts ?? 0} />
           {s.phase !== "answer" && <WhoGotIt code={code} snap={snap} send={send} />}
         </>
