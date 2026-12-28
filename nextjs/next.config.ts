@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/api/taipei/photos": ["./public/taipei/**/*"],
   },
+  // touchgrass.mitchellkimbell.com opens the Touch Grass reports page directly
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: [{ type: "host", value: "touchgrass.mitchellkimbell.com" }], destination: "/touchgrass" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   images: {
     remotePatterns: [
       {
