@@ -8,11 +8,12 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/api/taipei/photos": ["./public/taipei/**/*"],
   },
-  // touchgrass.mitchellkimbell.com opens the Touch Grass reports page directly
+  // touchgrass.mitchellkimbell.com is the game's public page. The private reports stay at /touchgrass
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", has: [{ type: "host", value: "touchgrass.mitchellkimbell.com" }], destination: "/touchgrass" },
+        { source: "/", has: [{ type: "host", value: "touchgrass.mitchellkimbell.com" }], destination: "/touch-grass" },
+        { source: "/privacy", has: [{ type: "host", value: "touchgrass.mitchellkimbell.com" }], destination: "/touch-grass/privacy" },
       ],
       afterFiles: [],
       fallback: [],
